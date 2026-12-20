@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الختم الأخير | لعبة ورق غامضة مجانية أونلاين - The Last Seal</title>
+<meta name="description" content="الختم الأخير (ميثاق الظلال): لعبة ورق استراتيجية غامضة ومجانية. سبعة أختام، وكل ختم يكشف قاعدة سرية. العب قصة أو ضد الكمبيوتر أو أونلاين مع صديق، بلا تحميل.">
+<link rel="canonical" href="https://mazzenihab.github.io/THE-LAST-SEAL/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c2a30">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الختم الأخير">
+<meta property="og:title" content="الختم الأخير | سبعة أختام بينك وبين الباب">
+<meta property="og:description" content="لعبة ورق غامضة: كل جولة ينكسر ختم ويكشف قاعدة سرية. العب مجاناً من المتصفح.">
+<meta property="og:url" content="https://mazzenihab.github.io/THE-LAST-SEAL/">
+<meta property="og:image" content="https://mazzenihab.github.io/THE-LAST-SEAL/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"الختم الأخير","alternateName":["The Last Seal","ميثاق الظلال","Covenant of Shadows"],"url":"https://mazzenihab.github.io/THE-LAST-SEAL/","image":"https://mazzenihab.github.io/THE-LAST-SEAL/og-image.png","inLanguage":["ar","en"],"genre":["Card game","Strategy"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","playMode":["SinglePlayer","MultiPlayer"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{--ink:#06181c;--tomb:#0c2a30;--slab:#123a41;--line:#2d5f66;--bone:#f1e6cb;--dim:#a9c0bd;--wax:#c23a35;--lamp:#e9b765;
+--blood:#e2604f;--blood-d:#4a1518;--shadow:#9a94ee;--shadow-d:#25224f;--crown:#5cc4a0;--crown-d:#0f4238;
+--title:"Aref Ruqaa","Traditional Arabic",serif;--text:"Readex Pro",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ink);color-scheme:dark}
+body{margin:0;min-height:100vh;color:var(--bone);font:400 16px/1.65 var(--text);background:radial-gradient(120% 60% at 50% 0,#164850,transparent 70%),linear-gradient(#0c2a30,#06181c 60%);background-attachment:fixed;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--title);font-weight:700;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.hidden{display:none!important}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:8px;padding-block:10px}
+.top b{font:700 clamp(17px,5vw,22px) var(--title);margin-inline-end:auto;white-space:nowrap}
+.chip{min-height:44px;min-width:44px;padding:0 14px;border-radius:22px;background:#0006;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.chip:hover{background:#0009}
+.main-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:8px 20px;border-radius:8px;background:var(--lamp);color:#2a1604;font-weight:600;font-size:18px;box-shadow:0 5px 0 #8d5d1f;transition:transform .1s,box-shadow .1s}
+.main-btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #8d5d1f}
+.quiet{min-height:48px;padding:8px 18px;border-radius:8px;background:var(--slab);font-weight:600}
+.quiet:hover{background:#1a4c55}
+
+/* Home */
+.hero{display:grid;justify-items:center;text-align:center;padding:4px 0 34px}
+.hero h1{font-size:clamp(56px,15vw,104px);line-height:1.25;margin-top:-10px}
+.hero .sub{font:700 clamp(20px,5vw,28px) var(--title);color:var(--lamp)}
+.hero .lead{max-width:34em;margin:12px 0 22px;color:var(--dim);font-size:17px}
+.hero .main-btn{max-width:360px}
+.ring{display:block;width:min(64vw,300px);overflow:visible}
+.ring .r1{fill:#081f24;stroke:var(--line);stroke-width:3}.ring .r2{fill:none;stroke:var(--line);stroke-width:2}
+.ring .lid{fill:#04100f;stroke:var(--lamp);stroke-width:3;transform-origin:100px 100px;animation:blink 7s infinite}
+.ring .iris{fill:var(--lamp)}.ring .pupil{fill:#04100f}
+.ring .wax{fill:var(--wax);stroke:#711a1c;stroke-width:2}.ring .mark{fill:none;stroke:#f5b3a0;stroke-width:1.600}.ring .crack{fill:none;stroke:#04100f;stroke-width:3;opacity:0}
+.ring .gone .wax{fill:#3b2526;stroke:#241617}.ring .gone .mark{stroke:#6e4a48}.ring .gone .crack{opacity:1}
+.ring .now .wax{stroke:var(--lamp);stroke-width:3}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.06)}}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.mode{display:grid;gap:2px;text-align:start;padding:18px;border-radius:4px 22px 4px 22px;background:var(--slab);align-content:start}
+.mode:hover{background:#1a4c55}.mode strong{font:700 25px/1.4 var(--title)}.mode span{color:var(--dim);font-size:15px}
+.mode em{font-style:normal;color:var(--lamp);font-size:14px}
+.mode.story{background:#5b1b20}.mode.story:hover{background:#732329}.mode.story span{color:#eec5b8}
+section{padding:34px 0}section>h2{font-size:34px}section>.note{color:var(--dim);margin-bottom:16px;max-width:44em}
+.pacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.pact{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:start;padding:16px;border-radius:8px;background:#0005;border:2px solid transparent}
+.pact .ic{width:34px;height:34px;grid-row:span 2;color:var(--h)}.pact strong{font:700 22px/1.4 var(--title)}.pact span{grid-column:2;color:var(--dim);font-size:15px}
+.pact[aria-pressed=true]{border-color:var(--h);background:var(--hd)}.pact[aria-pressed=true] span{color:var(--bone)}
+.blood{--h:var(--blood);--hd:var(--blood-d)}.shadow{--h:var(--shadow);--hd:var(--shadow-d)}.crown{--h:var(--crown);--hd:var(--crown-d)}
+.book{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 28px;margin:0 0 26px}
+.book div{padding:10px 0;border-bottom:1px solid var(--line)}.book dt{font:700 21px/1.5 var(--title);display:flex;gap:8px;align-items:center}.book dt .ic{color:var(--lamp)}.book dd{margin:0;color:var(--dim);font-size:15px}
+section h3{font-size:26px;margin:8px 0}
+.shelf{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 16px;scroll-snap-type:x proximity;scrollbar-color:var(--line) transparent}.shelf .card{flex:0 0 150px;scroll-snap-align:start}
+.deeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.deed{display:flex;gap:12px;align-items:center;opacity:.6}.deed.on{opacity:1}.deed i{width:38px;height:38px;flex:none;border-radius:50% 46% 52% 48%;background:#3b2526;box-shadow:inset 0 0 0 5px #241617}.deed.on i{background:var(--wax);box-shadow:inset 0 0 0 5px #8e2527}
+.deed b{display:block;font-weight:600}.deed small{color:var(--dim);font-size:14px;display:block;line-height:1.4}
+.score{display:flex;flex-wrap:wrap;gap:6px 30px;margin-bottom:18px}.score b{font:600 24px/1.5 var(--text);color:var(--lamp);margin-inline-end:6px}
+footer{padding:24px 0 40px;color:var(--dim);font-size:14px;text-align:center}
+
+/* Card */
+.card{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:5/7.600;border-radius:8px;background:linear-gradient(160deg,var(--hd),#071316 130%);box-shadow:inset 0 0 0 2px var(--h),inset 0 0 0 6px #0005,0 6px 16px #0007;text-align:center;overflow:hidden;color:var(--bone)}
+.card .num{position:absolute;inset-block-start:3cqw;inset-inline-start:7cqw;font:600 18cqw/1.35 var(--text);color:var(--h)}
+.card .house{position:absolute;inset-block-start:8cqw;inset-inline-end:8cqw;width:13cqw;height:13cqw;color:var(--h)}
+.card .art{position:absolute;inset:20cqw 20cqw auto;width:60cqw;height:60cqw}
+.card .words{position:absolute;inset:83cqw 6cqw auto;display:grid;gap:2cqw}
+.card .name{font:700 14cqw/1.25 var(--title)}
+.card .tx{font-size:9.600cqw;line-height:1.45;color:#dfe6dc}
+[lang=en] .card .name{font-size:9.800cqw;white-space:nowrap}[lang=en] .card .tx{font-size:9.200cqw;line-height:1.35}
+.art .a{fill:var(--h)}.art .b{fill:var(--bone)}.art .d{fill:#071316}.art .l{fill:none;stroke:var(--bone);stroke-width:2;stroke-linecap:round}.art .k{fill:none;stroke:var(--h);stroke-width:3;stroke-linecap:round}
+.back{background:repeating-conic-gradient(from 45deg,#0f3138 0 25%,#0b262c 0 50%) 0 0/22px 22px;box-shadow:inset 0 0 0 2px var(--line),0 6px 16px #0007;display:grid;place-items:center}.back .ring{width:74%}.back .lid{animation:none}
+
+/* Duel */
+#duel{padding-bottom:16px}
+.hud{display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;text-align:center;gap:6px}
+.hud .ring{width:92px}.hud .who{font-size:14px;color:var(--dim);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .n{font:600 40px/1.25 var(--text)}.me .n{color:var(--lamp)}.foe .n{color:#ff8f7d}
+.pips{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:9px}.pips i{width:8px;height:8px;transform:rotate(45deg);background:var(--lamp)}.foe .pips i{background:#ff8f7d}.pips i.lost{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.omen{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 12px;background:#5b1b20;border-radius:4px 16px 4px 16px;font-size:14.500px;line-height:1.45}
+.omen b{font:700 18px/1.3 var(--title);display:block}.omen small{color:#f0c9bc;font-size:14px;display:block}.omen .t{margin-inline-start:auto;font:600 24px var(--text);color:var(--lamp)}
+.boss{font-size:14px;color:var(--lamp);margin:-2px 0 6px;text-align:center}
+.field{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:276px;margin:auto;perspective:900px}
+.slot{text-align:center;font-size:14px;color:var(--dim);position:relative}.slot b{display:block;color:var(--bone);font-weight:600;min-height:24px}
+.peek{display:flex;gap:6px;justify-content:center;font-size:13px;color:var(--lamp);align-items:center;margin-top:6px;flex-wrap:wrap;text-align:center}
+.say{position:absolute;z-index:5;inset:auto 0 46%;margin:auto;width:max-content;max-width:100%;padding:6px 14px;border-radius:16px;background:var(--bone);color:#1b2a2a;font-weight:600;animation:pop .3s}
+.stances{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:6px 4px;border-radius:8px;background:var(--slab);font-weight:600;font-size:15px;line-height:1.3}
+.opt[aria-pressed=true]{background:var(--bone);color:#12292c}
+.opt.pow{flex-direction:row;min-height:48px;font-size:13.500px;gap:6px;background:#0006}.opt.pow .ic{width:19px;height:19px}.opt.pow[aria-pressed=true]{background:var(--lamp);color:#2a1604}
+.hint{text-align:center;color:var(--dim);font-size:14px;margin-top:6px;min-height:23px}
+.hand{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.hand .card{flex:0 0 112px;transition:transform .15s}.hand .card:first-child{margin-inline-start:auto}.hand .card:last-child{margin-inline-end:auto}
+.hand .card[aria-pressed=true]{transform:translateY(-9px);box-shadow:inset 0 0 0 3px var(--bone),0 10px 22px #000a}
+.result{margin:12px auto;max-width:520px;padding:14px 18px;text-align:center;background:#0006;border-radius:8px;min-height:130px}.result h2{font-size:30px}.result p{white-space:pre-line;font-size:15.500px}
+.emotes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}.emotes button{min-height:44px;padding:4px 12px;border-radius:22px;background:#0006;font-size:14px}
+@media(min-width:900px){#duel .board{display:grid;grid-template-columns:390px 1fr;gap:36px;align-items:start;padding-top:14px}.field{max-width:390px}.hand .card{flex-basis:118px}}
+@media(max-width:899px){#lockBtn{position:sticky;bottom:10px;z-index:4}}
+.flip{animation:flip .55s .1s backwards}.lunge-a{animation:lungeA .45s .7s}.lunge-b{animation:lungeB .45s .7s}.won .card{box-shadow:inset 0 0 0 3px var(--bone),0 0 34px var(--lamp)}.fell .card{filter:grayscale(.8) brightness(.6);transform:rotate(-4deg) translateY(6px);transition:.35s}
+@keyframes flip{from{transform:rotateY(180deg) scale(.9);filter:brightness(.1)}}
+@keyframes lungeA{40%{transform:translateX(-16%) rotate(-5deg) scale(1.06)}}@keyframes lungeB{40%{transform:translateX(16%) rotate(5deg) scale(1.06)}}
+[dir=ltr] .lunge-a{animation-name:lungeB}[dir=ltr] .lunge-b{animation-name:lungeA}
+.shake{animation:shake .4s}@keyframes shake{20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* Seal opening */
+#veil{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px;background:#04100fee;width:100%}
+#veil .half{position:relative;width:150px;height:150px}#veil svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#veil .w{fill:var(--wax);stroke:#711a1c;stroke-width:1}#veil .m{fill:none;stroke:#f5b3a0;stroke-width:.9}
+#veil .l{clip-path:polygon(0 0,52% 0,44% 30%,56% 55%,46% 100%,0 100%);animation:splitL 1s .45s cubic-bezier(.2,.8,.3,1) both}#veil .r{clip-path:polygon(52% 0,100% 0,100% 100%,46% 100%,56% 55%,44% 30%);animation:splitR 1s .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes splitL{to{transform:translate(-46px,12px) rotate(-16deg)}}@keyframes splitR{to{transform:translate(46px,12px) rotate(16deg)}}
+#veil h2{font-size:44px;animation:pop .4s .7s backwards}#veil p{max-width:24em;font-size:18px;animation:pop .4s .85s backwards}#veil small{color:var(--dim);font-size:14px}
+
+/* Dialog, coach, toast */
+dialog{width:min(560px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:22px;border:0;border-radius:6px 26px 6px 26px;background:var(--tomb);color:var(--bone);box-shadow:0 0 0 2px var(--line),0 30px 80px #000}
+dialog::backdrop{background:#020b0dd0}dialog h2{font-size:32px}dialog>p{color:var(--dim);margin:4px 0 14px}
+.list{display:grid;gap:10px;margin:14px 0}.row{display:grid;gap:2px;text-align:start;padding:14px 16px;border-radius:8px;background:var(--slab);width:100%}.row:hover:not(:disabled){background:#1a4c55}.row strong{font:700 22px/1.4 var(--title)}.row span{color:var(--dim);font-size:15px}.row em{font-style:normal;color:var(--lamp);font-size:14.500px}
+dialog .card{max-width:210px;margin:0 auto 14px}.pair{display:flex;gap:10px;margin-top:10px}.pair>*{flex:1}
+input{width:100%;min-height:52px;border-radius:8px;border:2px solid var(--line);background:#04100f;text-align:center;font-size:24px;letter-spacing:.2em;text-transform:uppercase}
+.status{color:var(--lamp);min-height:26px;margin:10px 0 0}
+#coach{position:fixed;z-index:35;inset:auto 12px 12px;margin:auto;max-width:480px;padding:14px 16px;background:var(--bone);color:#14282b;border-radius:6px 20px 6px 20px;box-shadow:0 12px 40px #000b}#coach b{font:700 21px/1.4 var(--title);display:block}#coach .pair{justify-content:flex-end}#coach button{min-height:44px;border-radius:8px;background:#14383e;color:var(--bone);flex:0 1 auto;padding:4px 18px}#coach button.skip{background:none;color:#14282b;text-decoration:underline}
+#coach.up{inset:12px 12px auto}.lit{outline:3px solid var(--lamp);outline-offset:4px;border-radius:8px}
+#toast{position:fixed;z-index:50;inset:14px 12px auto;margin:auto;max-width:400px;padding:12px 18px;background:var(--lamp);color:#2a1604;border-radius:8px;text-align:center;font-weight:600;animation:pop .3s;width:fit-content}
+/* End */
+#end{text-align:center;padding-block:10px 40px;max-width:560px}#end h1{font-size:clamp(40px,11vw,64px)}#end .ring{margin:auto;width:190px}#end .tale{font:700 21px/1.8 var(--title);margin:14px 0;color:var(--bone)}
+.log{text-align:start;margin:18px 0}.log div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.log b{margin-inline-start:auto;font-weight:600}.log .W{color:var(--lamp)}.log .L{color:#ff8f7d}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="top">
+    <button class="chip hidden" id="backBtn" data-act="home"></button>
+    <b id="brand"></b>
+    <button class="chip" id="soundBtn" data-act="sound"></button>
+    <button class="chip" id="langBtn" data-act="lang">English</button>
+  </header>
+
+  <main id="home">
+    <div class="hero">
+      <div id="heroRing"></div>
+      <h1 id="title">الختم الأخير</h1>
+      <div class="sub" id="subtitle">ميثاق الظلال</div>
+      <p class="lead" id="lead">سبعة أختام بينك وبين الباب. كل ختم ينكسر يكشف قاعدة لا يعرفها أحد قبلك. ورقة واحدة، وضعية واحدة، وخصم يفكر فيما تفكر فيه.</p>
+      <button class="main-btn" id="playBtn" data-act="play">ابدأ مبارزة</button>
+    </div>
+    <div class="modes" id="modes"></div>
+    <section><h2 id="pactTitle"></h2><p class="note" id="pactNote"></p><div class="pacts" id="pacts"></div></section>
+    <section><h2 id="bookTitle"></h2><p class="note" id="bookNote"></p><div id="book"></div></section>
+    <section><h2 id="cardsTitle"></h2><div id="shelves"></div></section>
+    <section><h2 id="deedsTitle"></h2><div class="score" id="score"></div><div class="deeds" id="deeds"></div></section>
+    <footer id="foot"></footer>
+  </main>
+
+  <main id="duel" class="hidden">
+    <div class="hud" id="hud">
+      <div class="me"><span class="who" id="meName"></span><div class="n" id="meN"></div><div class="pips" id="mePips"></div></div>
+      <div id="duelRing"></div>
+      <div class="foe"><span class="who" id="foeName"></span><div class="n" id="foeN"></div><div class="pips" id="foePips"></div></div>
+    </div>
+    <div class="omen" id="omen"></div>
+    <div class="boss" id="boss"></div>
+    <div class="board">
+      <div>
+        <div class="field">
+          <div class="slot"><b id="meSlotName"></b><div id="meCard"></div><div class="say hidden" id="meSay"></div></div>
+          <div class="slot"><b id="foeSlotName"></b><div id="foeCard"></div><div class="say hidden" id="foeSay"></div></div>
+        </div>
+        <div class="peek" id="peek"></div>
+      </div>
+      <div>
+        <div id="controls">
+          <div class="stances" id="stances"></div>
+          <div class="stances" id="powers"></div>
+          <div class="hint" id="hint"></div>
+          <div class="hand" id="hand"></div>
+        </div>
+        <div class="result hidden" id="result" aria-live="polite"><h2 id="resultTitle"></h2><p id="resultText"></p></div>
+        <button class="main-btn" id="lockBtn" data-act="lock"></button>
+        <div class="emotes" id="emotes"></div>
+      </div>
+    </div>
+  </main>
+
+  <main id="end" class="wrap hidden">
+    <div id="endRing"></div>
+    <h1 id="endTitle"></h1>
+    <p id="endText"></p>
+    <p class="tale" id="tale"></p>
+    <div id="earned"></div>
+    <div class="log" id="log"></div>
+    <button class="main-btn" id="againBtn"></button>
+  </main>
+</div>
+<div id="veil" class="hidden"></div>
+<div id="coach" class="hidden" role="status"></div>
+<div id="toast" class="hidden" role="status"></div>
+<dialog id="sheet"></dialog>
+<script>
+'use strict';
+{
+// ---------- Language helpers ----------
+let lang = 'ar';
+const toArabicDigits = (s) => String(s).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+// L(arabic, english): every visible string goes through here.
+const L = (ar, en) => (lang === 'ar' ? toArabicDigits(ar) : String(en));
+const T = (o) => L(o[0], o[1]);
+
+// ---------- Cards ----------
+const HOUSES = {
+  blood: { name: ['الدم', 'Blood'], about: ['بيت النار: ضرر أكبر وهجوم أقوى.', 'The house of fire: harder hits and stronger attacks.'] },
+  shadow: { name: ['الظل', 'Shadow'], about: ['بيت الخداع: أوراق ضعيفة تُسقط الأقوياء.', 'The house of deceit: weak cards that topple strong ones.'] },
+  crown: { name: ['التاج', 'Crown'], about: ['بيت الصبر: يستعيد الأرواح ويحميها.', 'The house of patience: regains souls and protects them.'] }
+};
+
+const card = (id, power, name, text) => ({
+  id, power, name, text, house: { b: 'blood', s: 'shadow', c: 'crown' }[id[0]]
+});
+const CARDS = [
+  card('b1', 12, ['سيد الجحيم', 'Infernal Sovereign'], ['إذا فاز يخسر الخصم روحاً إضافية.', 'On a win, the rival loses 1 more soul.']),
+  card('b2', 10, ['نصل الذبيحة', 'Crimson Cleaver'], ['يخترق الحصن: لا يُبطله ولا يخفف ضرره.', 'Pierces Bastion: it is neither silenced nor softened.']),
+  card('b3', 9, ['أفعى الرماد', 'Ash Viper'], ['تُنقص قوة ورقة الخصم 2.', 'Lowers the rival card by 2 power.']),
+  card('b4', 8, ['تنين الجمر', 'Ember Wyrm'], ['+3 قوة مع وضعية الهجوم.', '+3 power in Assault.']),
+  card('b5', 7, ['فارس اللهب', 'Pyre Knight'], ['إذا فاز تستعيد روحاً.', 'On a win, regain 1 soul.']),
+  card('b6', 5, ['كأس الدم', 'Blood Chalice'], ['إذا فاز مع رهان الروح يزيد الضرر 1.', 'On a wagered win, deals 1 more damage.']),
+  card('b7', 4, ['شرارة الغدر', 'Spite Spark'], ['حتى لو خسرت، يخسر الخصم روحاً.', 'Even on a loss, the rival loses 1 soul.']),
+  card('b8', 2, ['جمرة الفداء', 'Martyr Cinder'], ['تُسقط أي ورقة رقمها 10 أو أكثر.', 'Destroys any card numbered 10 or higher.']),
+  card('s1', 11, ['شبح الكسوف', 'Eclipse Wraith'], ['يُبطل قدرة ورقة الخصم.', 'Silences the rival card.']),
+  card('s2', 9, ['مرآة الوهم', 'Phantom Mirror'], ['إذا كانت ورقة الخصم أقوى، تنسخ رقمها.', 'Copies the rival number if it is higher.']),
+  card('s3', 8, ['سارق الأرواح', 'Soul Pilferer'], ['إذا فاز يسرق روحاً إضافية لك.', 'On a win, steals 1 more soul for you.']),
+  card('s4', 6, ['عين العراف', 'Oracle Eye'], ['مع المناورة: 2 لصالحك في الحسم دائماً.', 'In Gambit: always 2 points in your favour.']),
+  card('s5', 5, ['عباءة الليل', 'Night Shroud'], ['إذا خسرت الجولة لا تفقد أي روح.', 'On a loss, you lose no souls.']),
+  card('s6', 4, ['مفتاح الظل', 'Shadow Key'], ['يمنحك روحاً فور لعبه.', 'Grants 1 soul when played.']),
+  card('s7', 3, ['ظل المخادع', 'Trickster Shade'], ['يكسب عند التعادل.', 'Wins ties.']),
+  card('s8', 1, ['المهرج المظلم', 'Veiled Jester'], ['يهزم أي ورقة رقمها أعلى من 3.', 'Beats any card numbered above 3.']),
+  card('c1', 11, ['إمبراطور الأثير', 'Aether Emperor'], ['+2 قوة إذا كانت أرواحك أقل.', '+2 power while you have fewer souls.']),
+  card('c2', 10, ['حارس العرش', 'Throne Sentinel'], ['إذا فاز تستعيد روحين.', 'On a win, regain 2 souls.']),
+  card('c3', 9, ['نجمة القدر', 'Star of Fate'], ['لا تنقص قوتها أفعى الرماد.', 'Immune to being weakened.']),
+  card('c4', 8, ['ساعة الخلود', 'Eternal Hourglass'], ['+2 قوة مع وضعية الحصن.', '+2 power in Bastion.']),
+  card('c5', 7, ['تاج الحكمة', 'Crown of Wisdom'], ['يسحب لك ورقة إضافية.', 'Draws you an extra card.']),
+  card('c6', 6, ['درع النور', 'Aegis of Light'], ['يمنحك روحين فور لعبه.', 'Grants 2 souls when played.']),
+  card('c7', 4, ['نور الفجر', 'Dawn Herald'], ['+3 قوة إذا سحبت سحباً مزدوجاً هذه الجولة.', '+3 power if you double drew this round.']),
+  card('c8', 3, ['بذرة الأمل', 'Seed of Hope'], ['إذا خسرت الجولة تستعيد روحاً.', 'On a loss, regain 1 soul.'])
+];
+const cardById = (id) => CARDS.find((c) => c.id === id);
+
+// ---------- Stances ----------
+const STANCES = [
+  { id: 'assault', name: ['هجوم', 'Assault'], short: ['+2 قوة، ويكسب التعادل', '+2 power, wins ties'],
+    text: ['ورقتك تزيد 2 قوة، وإذا تساوت القوة تفوز أنت.', 'Your card gains 2 power, and you win if power is tied.'] },
+  { id: 'bastion', name: ['حصن', 'Bastion'], short: ['يُبطل قدرة الخصم ويخفف خسارتك', 'Silences the rival, softens your loss'],
+    text: ['يُبطل قدرة ورقة الخصم. وإذا خسرت تقل خسارتك حتى روحين، لكنك تخسر روحاً على الأقل.', 'Silences the rival card. If you lose, you lose up to 2 fewer souls, but always at least 1.'] },
+  { id: 'gambit', name: ['مناورة', 'Gambit'], short: ['الرقم الأصغر يفوز', 'The lower number wins'],
+    text: ['تنقلب القاعدة: الرقم الأصغر المكتوب على الورقة يفوز. إذا اختارها اللاعبان تُلغي إحداهما الأخرى.', 'The rule flips: the lower printed number wins. If both players pick it, the two cancel out.'] }
+];
+
+// ---------- Seals: one hidden rule per round ----------
+const OMENS = {
+  dawn: { name: ['ختم السكون', 'Seal of Stillness'], text: ['لا قاعدة خاصة. بداية عادلة.', 'No special rule. A fair start.'] },
+  silence: { name: ['ختم الصمت', 'Seal of Silence'], text: ['قدرات كل الأوراق معطلة. الأرقام والوضعيات فقط.', 'All card abilities are off. Only numbers and stances count.'] },
+  thirst: { name: ['ختم العطش', 'Seal of Thirst'], text: ['الخاسر يفقد روحاً إضافية.', 'The loser loses 1 extra soul.'] },
+  inversion: { name: ['ختم الانقلاب', 'Seal of Inversion'], text: ['الرقم الأصغر يفوز. والمناورة تُرجع القاعدة لطبيعتها.', 'The lower number wins. Gambit turns the rule back to normal.'] },
+  mercy: { name: ['ختم الرحمة', 'Seal of Mercy'], text: ['الخاسر لا يفقد أكثر من روح واحدة من الصدام.', 'The clash costs the loser 1 soul at most.'] },
+  bloodmoon: { house: 'blood', name: ['ختم القمر الأحمر', 'Seal of the Red Moon'], text: ['أوراق الدم +2 قوة.', 'Blood cards gain 2 power.'] },
+  longnight: { house: 'shadow', name: ['ختم الليل الطويل', 'Seal of the Long Night'], text: ['أوراق الظل +2 قوة.', 'Shadow cards gain 2 power.'] },
+  coronation: { house: 'crown', name: ['ختم التتويج', 'Seal of Coronation'], text: ['أوراق التاج +2 قوة.', 'Crown cards gain 2 power.'] },
+  eye: { name: ['ختم العين', 'Seal of the Eye'], text: ['كل لاعب يرى ورقتين من يد خصمه.', 'Each player sees two cards in the rival hand.'] },
+  spring: { name: ['ختم النبع', 'Seal of the Spring'], text: ['الفائز يستعيد روحاً.', 'The winner regains 1 soul.'] },
+  fog: { name: ['ختم الضباب', 'Seal of Fog'], text: ['الوضعيات بلا أي تأثير. ورقة ضد ورقة.', 'Stances have no effect. Card against card.'] },
+  last: { name: ['الختم الأخير', 'The Last Seal'], text: ['الضرر مضاعف. كل شيء يُحسم الآن.', 'Damage is doubled. Everything is decided now.'] }
+};
+const RANDOM_OMENS = ['silence', 'thirst', 'inversion', 'mercy', 'bloodmoon', 'longnight', 'coronation', 'eye', 'spring', 'fog'];
+
+// ---------- Pacts: one power per match ----------
+const PATRONS = {
+  blood: { name: ['عهد الدم', 'Pact of Blood'], act: ['أشعل الدم', 'Ignite'], text: ['مرة واحدة: ورقتك تكسب 3 نقاط لصالحك هذه الجولة.', 'Once per match: your card gets 3 points in your favour this round.'] },
+  shadow: { name: ['عهد الظل', 'Pact of Shadow'], act: ['بدّل يدك', 'New hand'], text: ['مرة واحدة: بدّل كل أوراق يدك بـ 6 أوراق جديدة.', 'Once per match: swap your whole hand for 6 new cards.'] },
+  crown: { name: ['عهد التاج', 'Pact of the Crown'], act: ['ارفع الدرع', 'Shield'], text: ['مرة واحدة: إذا خسرت هذه الجولة لا يكلفك الصدام أي روح.', 'Once per match: if you lose this round, the clash costs you no souls.'] }
+};
+
+const POWERS = [
+  { name: ['السحب المزدوج', 'Double draw'], text: ['اسحب ورقتين إضافيتين. معك مرتان فقط طوال المباراة.', 'Draw 2 extra cards. You have two uses per match.'] },
+  { name: ['رهان الروح', 'Soul wager'], text: ['إذا فزت يخسر الخصم روحاً إضافية. وإذا خسرت تفقد أنت روحاً إضافية.', 'Win and the rival loses 1 more soul. Lose and you lose 1 more.'] },
+  { name: ['العهد', 'Your pact'], text: ['قوة تختارها قبل المباراة من أحد البيوت الثلاثة، وتستخدمها مرة واحدة.', 'A power you choose from one of the three houses before the match. It works once.'] }
+];
+
+const LEVELS = [
+  { id: 'easy', name: ['زائر', 'Visitor'], text: ['سهل: الخصم يخطئ كثيراً. مناسب لأول مباراة.', 'Easy: the rival slips often. Good for a first match.'] },
+  { id: 'normal', name: ['حارس', 'Guardian'], text: ['متوسط: يحسب احتمالاته ويتعلم من وضعياتك.', 'Normal: weighs its odds and learns your stances.'] },
+  { id: 'hard', name: ['كاهن', 'High priest'], text: ['صعب: نادراً ما يخطئ، ويستغل كل ختم.', 'Hard: rarely slips, and uses every seal against you.'] }
+];
+
+// ---------- Story ----------
+const CHAPTERS = [
+  { id: 'ember', house: 'blood', level: 'easy', souls: 10, name: ['حارسة الجمر', 'The Ember Warden'],
+    rule: ['أوراق الدم التي تلعبها +2 قوة.', 'Her Blood cards gain 2 power.'],
+    intro: ['وصلتك رسالة بلا اسم: «تحت المدينة باب بسبعة أختام، ومن يفتحه يستعيد ما فقده». على أول السلم امرأة تحرس ناراً لا تنطفئ. تضع أوراقها أمامك ولا تسأل من أنت.', 'A letter came with no name: “Under the city is a door with seven seals. Whoever opens it gets back what they lost.” On the first stair a woman guards a fire that never dies. She lays out her cards and does not ask who you are.'],
+    win: ['انطفأت النار. في الرماد مفتاح محفور عليه اسمك، بخط قديم جداً.', 'The fire went out. In the ashes lies a key carved with your name, in very old writing.'] },
+  { id: 'mirrors', house: 'shadow', level: 'normal', souls: 10, name: ['سيدة المرايا', 'The Lady of Mirrors'],
+    rule: ['في الجولات الزوجية قدرات أوراقك معطلة.', 'In even rounds, your card abilities are off.'],
+    intro: ['المفتاح يفتح قاعة من المرايا. كل مرآة تعرضك أكبر سناً، إلا واحدة تعرضك وأنت تغلق الباب. صوت من خلفها يقول: العب، وسأخبرك متى كان ذلك.', 'The key opens a hall of mirrors. Each shows you older, except one that shows you closing the door. A voice behind it says: play, and I will tell you when that was.'],
+    win: ['تحطمت المرآة الأخيرة وقالت: «لم تأتِ لتفتح الباب. أتيت لأنك نسيت لماذا أغلقته».', 'The last mirror broke, and she said: “You did not come to open the door. You came because you forgot why you closed it.”'] },
+  { id: 'king', house: 'crown', level: 'normal', souls: 13, name: ['الملك المنسي', 'The Forgotten King'],
+    rule: ['يبدأ بـ 13 روحاً.', 'He starts with 13 souls.'],
+    intro: ['على عرش من الحجر ملك لا يذكره أحد. يقول إنه جلس هنا ليحرس الباب بدلاً منك، وإنه تعب.', 'On a throne of stone sits a king no one remembers. He says he has been guarding the door in your place, and that he is tired.'],
+    win: ['وضع تاجه عند قدميك ونام أخيراً. خلف العرش الباب، وعليه ختم واحد لم يُكسر.', 'He set his crown at your feet and slept at last. Behind the throne is the door, with one seal unbroken.'] },
+  { id: 'keeper', house: 'shadow', level: 'hard', souls: 11, name: ['صاحب الختم', 'The Seal Keeper'],
+    rule: ['من الجولة 5 كل هزيمة تكلفك روحاً إضافية.', 'From round 5, each loss costs you 1 extra soul.'],
+    intro: ['يخلع القناع، فترى وجهك. «أنا الجزء الذي تركته هنا ليمنعك من العودة. إن فزت خذ مكاني، أو افتح الباب واحمل ما وراءه».', 'He takes off the mask, and it is your face. “I am the part you left here to stop you coming back. Win, and take my place, or open the door and carry what is behind it.”'],
+    win: ['انكسر الختم الأخير. خلف الباب غرفة فارغة، وعلى الأرض رسالة بخطك: «أحسنت. الآن ابعثها لغيرك».', 'The last seal broke. Behind the door is an empty room, and on the floor a letter in your own hand: “Well done. Now send it to someone else.”'] }
+];
+
+// ---------- Progress ----------
+const RANKS = [[0, ['غريب', 'Stranger']], [3, ['طارق الباب', 'Door-knocker']], [10, ['كاسر الأختام', 'Seal-breaker']], [25, ['كاهن الظلال', 'Priest of shadows']], [50, ['صاحب الختم', 'Seal keeper']]];
+const DEEDS = [
+  ['first', ['الطرقة الأولى', 'First knock'], ['افز بأول مباراة.', 'Win your first match.']],
+  ['streak', ['ثلاث ليالٍ', 'Three nights'], ['افز بـ 3 مباريات متتالية.', 'Win 3 matches in a row.']],
+  ['jester', ['ضحكة المهرج', 'The last laugh'], ['اكسب جولة بقدرة المهرج المظلم.', 'Win a round with the Veiled Jester’s ability.']],
+  ['cinder', ['سقوط العمالقة', 'Giants fall'], ['أسقط ورقة رقمها 10 أو أكثر بجمرة الفداء.', 'Destroy a card numbered 10+ with Martyr Cinder.']],
+  ['whole', ['بلا خدش', 'Unscathed'], ['افز ومعك 10 أرواح أو أكثر.', 'Win with 10 or more souls left.']],
+  ['comeback', ['من حافة القبر', 'From the edge'], ['افز بعد أن وصلت أرواحك إلى 2 أو أقل.', 'Win after falling to 2 souls or fewer.']],
+  ['gambler', ['يد المقامر', 'High stakes'], ['اكسب رهانين في مباراة واحدة.', 'Win two wagers in one match.']],
+  ['priest', ['على قدم المساواة', 'As equals'], ['اهزم الخصم على مستوى الكاهن.', 'Beat the High priest level.']],
+  ['daily', ['ختم اليوم', 'Seal of the day'], ['افز بتحدي اليوم.', 'Win a daily challenge.']],
+  ['friend', ['بين صديقين', 'Between friends'], ['افز بمباراة أونلاين.', 'Win an online match.']],
+  ['story', ['ما وراء الباب', 'Behind the door'], ['أكمل القصة.', 'Finish the story.']]
+];
+
+const EMOTES = [['يلا بينا', 'Let’s go'], ['حركة قوية!', 'Nice move!'], ['كنت عارف', 'I knew it'], ['استنى عليا', 'Just wait'], ['يا نهار أبيض!', 'No way!'], ['مباراة حلوة', 'Good game']];
+
+// ---------- Randomness: seeded for the daily challenge, normal otherwise ----------
+let seed = null;
+function rnd() {
+  if (seed === null) return Math.random();
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const hashText = (s) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261) | 0;
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ---------- Match set-up ----------
+let match = null;
+let uidCount = 0;
+const newDeck = () => shuffle(CARDS).map((c) => ({ ...c, uid: `${c.id}_${++uidCount}` }));
+
+function newSide(patron, souls) {
+  const deck = newDeck();
+  const hand = deck.splice(0, 5);
+  return {
+    souls, deck, hand, patron, pactLeft: 1, pactOn: false, doubleDrawsLeft: 2, usedDouble: false,
+    selected: hand[0].uid, stance: 'assault', wager: false, locked: false, ready: false, low: souls
+  };
+}
+
+// opts: kind (duel, story, daily, online, tutorial), level, boss, hostPatron, guestPatron, guestSouls
+function createMatch(opts) {
+  const patrons = Object.keys(PATRONS);
+  match = {
+    id: Math.random().toString(36).slice(2),
+    kind: opts.kind, level: opts.level || 'normal', boss: opts.boss || null,
+    round: 1, phase: 'select', history: [], lastClash: null, peek: null,
+    omens: ['dawn', ...shuffle(RANDOM_OMENS).slice(0, 5), 'last'],
+    host: newSide(opts.hostPatron, 10),
+    guest: newSide(opts.guestPatron || patrons[Math.floor(rnd() * 3)], opts.guestSouls || 10)
+  };
+  startRound();
+}
+
+const currentOmen = () => match.omens[match.round - 1];
+const context = () => ({ omen: currentOmen(), boss: match.boss, round: match.round });
+
+function drawCard(side) {
+  if (!side.deck.length) side.deck = newDeck();
+  const c = side.deck.pop();
+  side.hand.push(c);
+  return c;
+}
+
+function startRound() {
+  match.phase = 'select';
+  [match.host, match.guest].forEach((s) => {
+    Object.assign(s, { locked: false, ready: false, wager: false, usedDouble: false, pactOn: false });
+    s.selected = s.hand[0].uid;
+  });
+  match.peek = currentOmen() === 'eye'
+    ? { host: shuffle(match.guest.hand).slice(0, 2), guest: shuffle(match.host.hand).slice(0, 2) }
+    : null;
+}
+
+function doubleDraw(side) {
+  if (side.locked || side.doubleDrawsLeft <= 0 || side.usedDouble) return false;
+  side.doubleDrawsLeft -= 1;
+  side.usedDouble = true;
+  drawCard(side);
+  side.selected = drawCard(side).uid;
+  return true;
+}
+
+// Shadow acts at once. Blood and Crown are armed, and spent when the round resolves.
+function usePact(side) {
+  if (side.locked || side.pactLeft <= 0) return false;
+  if (side.patron === 'shadow') {
+    side.pactLeft = 0;
+    side.hand = [];
+    for (let i = 0; i < 6; i++) drawCard(side);
+    side.selected = side.hand[0].uid;
+  } else {
+    side.pactOn = !side.pactOn;
+  }
+  return true;
+}
+
+// ---------- The rules of one round. Pure, so the AI can look ahead with it. ----------
+function resolveClash(ctx, h, g, hc, gc) {
+  const { omen, boss, round } = ctx;
+  const hStance = omen === 'fog' ? '' : h.stance;
+  const gStance = omen === 'fog' ? '' : g.stance;
+
+  // Who keeps their ability? Crimson Cleaver (b2) ignores Bastion.
+  const hushed = omen === 'silence';
+  const hSilenced = hushed || gc.id === 's1' || (gStance === 'bastion' && hc.id !== 'b2') || (boss === 'mirrors' && round % 2 === 0);
+  const gSilenced = hushed || hc.id === 's1' || (hStance === 'bastion' && gc.id !== 'b2');
+  const hAb = hSilenced ? '' : hc.id;
+  const gAb = gSilenced ? '' : gc.id;
+
+  let hSouls = h.souls;
+  let gSouls = g.souls;
+  if (hAb === 's6') hSouls += 1;
+  if (hAb === 'c6') hSouls += 2;
+  if (gAb === 's6') gSouls += 1;
+  if (gAb === 'c6') gSouls += 2;
+
+  // Points "in your favour" raise power normally, and lower the number when low wins.
+  const favour = (side, ab, stance) => (side.pactOn && side.patron === 'blood' ? 3 : 0) + (ab === 's4' && stance === 'gambit' ? 2 : 0);
+  const hFav = favour(h, hAb, hStance);
+  const gFav = favour(g, gAb, gStance);
+
+  const power = (c, ab, stance, side, mine, theirs, rival) => {
+    let p = c.power;
+    if (ab === 's2' && rival.power > p) p = rival.power;
+    if (ab === 'b4' && stance === 'assault') p += 3;
+    if (ab === 'c1' && mine < theirs) p += 2;
+    if (ab === 'c4' && stance === 'bastion') p += 2;
+    if (ab === 'c7' && side.usedDouble) p += 3;
+    if (stance === 'assault') p += 2;
+    if (OMENS[omen].house === c.house) p += 2;
+    return p;
+  };
+  let hPow = power(hc, hAb, hStance, h, hSouls, gSouls, gc) + hFav;
+  let gPow = power(gc, gAb, gStance, g, gSouls, hSouls, hc) + gFav;
+  if (boss === 'ember' && gc.house === 'blood') gPow += 2;
+  if (hAb === 'b3' && gc.id !== 'c3') gPow = Math.max(1, gPow - 2);
+  if (gAb === 'b3' && hc.id !== 'c3') hPow = Math.max(1, hPow - 2);
+
+  // Low wins if exactly one of these flips the rule: a lone Gambit, or the Seal of Inversion.
+  const lowWins = ((hStance === 'gambit') !== (gStance === 'gambit')) !== (omen === 'inversion');
+  const hScore = lowWins ? -(hc.power - hFav) : hPow;
+  const gScore = lowWins ? -(gc.power - gFav) : gPow;
+
+  let winner = 'draw';
+  let reason = 'draw';
+  if (hAb === 'b8' && gc.power >= 10) [winner, reason] = ['host', 'ability'];
+  else if (gAb === 'b8' && hc.power >= 10) [winner, reason] = ['guest', 'ability'];
+  else if (hAb === 's8' && gc.power > 3) [winner, reason] = ['host', 'ability'];
+  else if (gAb === 's8' && hc.power > 3) [winner, reason] = ['guest', 'ability'];
+  else if (hScore !== gScore) [winner, reason] = [hScore > gScore ? 'host' : 'guest', lowWins ? 'low' : 'power'];
+  else if ((hStance === 'assault') !== (gStance === 'assault')) [winner, reason] = [hStance === 'assault' ? 'host' : 'guest', 'tieAssault'];
+  else if ((hAb === 's7') !== (gAb === 's7')) [winner, reason] = [hAb === 's7' ? 'host' : 'guest', 'tieAbility'];
+
+  let damage = 0;
+  if (winner !== 'draw') {
+    const hostWon = winner === 'host';
+    const [w, l, wAb, lAb, lStance] = hostWon ? [h, g, hAb, gAb, gStance] : [g, h, gAb, hAb, hStance];
+    let wSouls = hostWon ? hSouls : gSouls;
+    let lSouls = hostWon ? gSouls : hSouls;
+
+    damage = 2 + (w.wager ? 1 : 0) + (l.wager ? 1 : 0);
+    if (wAb === 'b1') damage += 1;
+    if (wAb === 'b6' && w.wager) damage += 1;
+    if (omen === 'thirst') damage += 1;
+    if (boss === 'keeper' && !hostWon && round >= 5) damage += 1;
+    if (omen === 'last') damage *= 2;
+    if (lStance === 'bastion' && wAb !== 'b2') damage = Math.max(1, damage - 2);
+    if (omen === 'mercy') damage = Math.min(1, damage);
+    if (lAb === 's5' || (l.pactOn && l.patron === 'crown')) damage = 0;
+
+    lSouls = Math.max(0, lSouls - damage);
+    if (wAb === 'b5') wSouls += 1;
+    if (wAb === 'c2') wSouls += 2;
+    if (wAb === 's3') { lSouls = Math.max(0, lSouls - 1); wSouls += 1; }
+    if (omen === 'spring') wSouls += 1;
+    if (lAb === 'b7') wSouls = Math.max(0, wSouls - 1);
+    if (lAb === 'c8') lSouls += 1;
+    [hSouls, gSouls] = hostWon ? [wSouls, lSouls] : [lSouls, wSouls];
+  }
+  return { winner, reason, damage, hSouls, gSouls, hPow, gPow, hNum: hc.power - hFav, gNum: gc.power - gFav, hSilenced, gSilenced };
+}
+
+function computeClash() {
+  const { host: h, guest: g } = match;
+  const pick = (s) => s.hand.find((c) => c.uid === s.selected) || s.hand[0];
+  const hc = pick(h);
+  const gc = pick(g);
+  const r = resolveClash(context(), h, g, hc, gc);
+  h.hand = h.hand.filter((c) => c !== hc);
+  g.hand = g.hand.filter((c) => c !== gc);
+  if (h.hand.length < 5) drawCard(h);
+  if (g.hand.length < 5) drawCard(g);
+  if (!r.hSilenced && hc.id === 'c5') drawCard(h);
+  if (!r.gSilenced && gc.id === 'c5') drawCard(g);
+
+  const view = (side, c, pow, num, after, silenced) => ({
+    card: c, stance: side.stance, wager: side.wager, pact: side.pactOn ? side.patron : '', pow, num, delta: after - side.souls, silenced
+  });
+  match.lastClash = {
+    round: match.round, omen: currentOmen(), winner: r.winner, reason: r.reason, damage: r.damage,
+    host: view(h, hc, r.hPow, r.hNum, r.hSouls, r.hSilenced),
+    guest: view(g, gc, r.gPow, r.gNum, r.gSouls, r.gSilenced)
+  };
+  [[h, r.hSouls], [g, r.gSouls]].forEach(([s, souls]) => {
+    s.souls = souls;
+    s.low = Math.min(s.low, souls);
+    if (s.pactOn) s.pactLeft = 0;
+    s.ready = false;
+  });
+  match.history.push(match.lastClash);
+  match.phase = 'resolved';
+}
+
+const isOver = () => match.round >= 7 || match.host.souls <= 0 || match.guest.souls <= 0;
+function advanceRound() {
+  if (isOver()) {
+    match.phase = 'finished';
+  } else {
+    match.round += 1;
+    startRound();
+  }
+}
+
+// ---------- AI ----------
+// It weighs its own cards against what the player could hold, using public
+// information only: cards already played, past stances, and the Seal of the Eye.
+const TEMPER = { easy: 4, normal: 0.9, hard: 0.2 };
+const LEARNS = { easy: 0, normal: 0.6, hard: 1 };
+
+function scoreMoves(ai, human) {
+  const ctx = context();
+  const played = match.history.map((c) => c.host.card.id);
+  const unseen = CARDS.filter((c) => !played.includes(c.id));
+  const seen = match.peek ? match.peek.guest.map((c) => c.id) : [];
+  const usedStance = (id) => match.history.filter((c) => c.host.stance === id).length;
+  const lowRule = ctx.omen === 'inversion';
+
+  const replies = [];
+  let total = 0;
+  STANCES.forEach((s) => unseen.forEach((c) => {
+    const wantsLow = (s.id === 'gambit') !== lowRule;
+    const w = (2 + usedStance(s.id) * LEARNS[match.level]) * (wantsLow ? 14 - c.power : c.power + 3) * (seen.includes(c.id) ? 4 : 1);
+    total += w;
+    replies.push({ c, w, side: { souls: human.souls, stance: s.id } });
+  }));
+
+  const moves = [];
+  const gap = ai.souls - human.souls;
+  const arm = ai.pactLeft && ai.patron !== 'shadow' ? [false, true] : [false];
+  ai.hand.forEach((c) => STANCES.forEach((s) => arm.forEach((pactOn) => [false, true].forEach((wager) => {
+    if (wager && ai.souls <= 2) return;
+    const side = { souls: ai.souls, stance: s.id, wager, pactOn, patron: ai.patron, usedDouble: ai.usedDouble };
+    let score = pactOn ? (match.round >= 6 ? -0.2 : -1.1) : 0;
+    replies.forEach((r) => {
+      const res = resolveClash(ctx, r.side, side, r.c, c);
+      const lead = res.gSouls - res.hSouls;
+      let v = lead - gap;
+      if (res.hSouls <= 0) v += 4;
+      if (res.gSouls <= 0) v -= 4;
+      if (match.round === 7) v += 3 * Math.sign(lead);
+      score += (v * r.w) / total;
+    });
+    moves.push({ c, stance: s.id, pactOn, wager, score });
+  }))));
+  return moves.sort((a, b) => b.score - a.score);
+}
+
+function chooseAI() {
+  const ai = match.guest;
+  if (match.level === 'easy' && rnd() < 0.55) {
+    // A visitor often plays on instinct.
+    ai.selected = ai.hand[Math.floor(rnd() * ai.hand.length)].uid;
+    ai.stance = STANCES[Math.floor(rnd() * 3)].id;
+    ai.locked = true;
+    return;
+  }
+  let moves = scoreMoves(ai, match.host);
+  const late = match.round >= 5 || ai.souls <= 5;
+  if (moves[0].score < 0.4 || rnd() < (late ? 0.5 : 0.12)) {
+    if (doubleDraw(ai)) moves = scoreMoves(ai, match.host);
+  }
+  if (ai.patron === 'shadow' && ai.pactLeft && moves[0].score < (late ? 0.5 : 0)) {
+    usePact(ai);
+    moves = scoreMoves(ai, match.host);
+  }
+  const temper = TEMPER[match.level];
+  const weights = moves.map((m) => Math.exp((m.score - moves[0].score) / temper));
+  let roll = rnd() * weights.reduce((a, b) => a + b, 0);
+  let pick = moves[0];
+  for (let i = 0; i < moves.length; i++) {
+    roll -= weights[i];
+    if (roll <= 0) { pick = moves[i]; break; }
+  }
+  Object.assign(ai, { selected: pick.c.uid, stance: pick.stance, pactOn: pick.pactOn, wager: pick.wager, locked: true });
+}
+
+// ---------- Card art: one drawing per card, coloured by its house ----------
+// Classes: a = house colour, d = dark, b = bone, l = bone line, k = house line.
+const ART = {
+  b1: '<path class="a" d="M50 12q8 12 20 4-2 14 10 18-14 6-12 22H32q2-16-12-22 12-4 10-18 12 8 20-4z"/><path class="b" d="M31 34Q10 32 12 12q8 14 24 15M69 34q21-2 19-22-8 14-24 15"/><path class="d" d="M32 34q18-12 36 0l-4 30-14 18-14-18z"/><path class="a" d="m37 46 10 5-9 3zm26 0-10 5 9 3z"/><path class="l" d="M43 66q7-5 14 0"/>',
+  b2: '<path class="b" d="m18 24 12-12 46 46-12 14z"/><path class="d" d="m24 24 6-6 40 41-6 6z" opacity=".35"/><path class="a" d="m58 70 18-18 6 6-18 18z"/><path class="k" d="m72 68 14 16" stroke-width="7"/><path class="a" d="M30 58q8 12 0 17-9-4 0-17zm-9 14q5 8 0 11-6-3 0-11z"/>',
+  b3: '<path class="k" d="M24 82h44q14-2 12-13T64 58H40q-14-1-13-12t14-12h14" stroke-width="10"/><path class="a" d="M50 22q22-8 34 8-10 14-32 12z"/><circle class="d" cx="66" cy="29" r="3"/><path class="l" d="m82 33 10 3m-10-3 9-4"/><path class="d" d="M32 79h6v6h-6zm14 0h6v6h-6zM44 55h6v6h-6z" opacity=".5"/>',
+  b4: '<path class="a" d="M16 78q4-34 30-42l-6-18 16 13 10-15 2 20q16 6 20 20l-20 2 10 8-22 2q-14 2-16 18z"/><path class="d" d="M62 44q6-4 10 1-5 4-10-1z"/><path class="b" d="m68 58 3 7 3-7zm8-1 3 6 3-7z"/><path class="l" d="M28 76q4-20 18-28"/><path class="k" d="M84 66q8 4 4 12m-8-8q4 4 1 9"/>',
+  b5: '<path class="a" d="M52 26q-4-16 14-20-2 8 8 12 12 6 8 22-8-12-18-10z"/><path class="b" d="M28 48q0-24 24-24t24 24v14q-4 20-24 24-20-4-24-24z"/><path class="d" d="M32 48h17v6l-4 22q-11-6-13-18zm40 0H55v6l4 22q11-6 13-18z"/><path class="k" d="M52 26v58"/>',
+  b6: '<path class="b" d="M26 20h48q2 34-20 38v16q14 2 14 10H32q0-8 14-10V58Q24 54 26 20z"/><path class="a" d="M31 30q10-6 19 0t19 0q-2 22-19 22T31 30z"/><path class="a" d="M50 60q7 11 0 15-7-4 0-15z"/><path class="l" d="M22 20h56"/>',
+  b7: '<path class="a" d="M60 8 28 54h18L38 92l36-50H54z"/><path class="l" d="m20 28 8 6m-12 14h10m48-22 8-8m-4 44 10 4"/>',
+  b8: '<path class="b" d="M38 50h24v34H38z"/><path class="d" d="M38 50q4 14 8 0z" opacity=".5"/><path class="a" d="M50 14q16 18 0 30-16-12 0-30z"/><path class="b" d="M50 28q6 8 0 14-6-6 0-14z"/><path class="k" d="M26 84h48"/><path class="l" d="M50 44v6M26 30l6 4m42-4-6 4"/>',
+  s1: '<circle class="k" cx="50" cy="36" r="27" stroke-width="4"/><circle class="d" cx="50" cy="36" r="23"/><path class="k" d="M50 2v5M16 36h5m58 0h5M26 12l3 4m45-4-3 4"/><path class="a" d="M26 90q2-40 24-50 22 10 24 50l-8-6-8 6-8-6-8 6-8-6z"/><path class="d" d="M40 60q10-16 20 0-2 14-10 16-8-2-10-16z"/><path class="b" d="m43 62 5 2-4 2zm14 0-5 2 4 2z"/>',
+  s2: '<ellipse class="b" cx="50" cy="38" rx="28" ry="32"/><ellipse class="d" cx="50" cy="38" rx="22" ry="26"/><path class="a" d="M50 18q-15 2-14 20 2 15 14 22z"/><path class="l" d="M50 18q15 2 14 20-2 15-14 22"/><path class="d" d="M40 36h6v3h-6z"/><path class="b" d="M54 36h6v3h-6zM46 70h8v22h-8z"/><path class="k" d="m36 24 8-6"/>',
+  s3: '<path class="b" d="m50 10 13 15-13 17-13-17z"/><path class="a" d="M22 92V66l-6-18q6-5 10 5l3-21q7-2 8 4l1 14 6-4 1 8h10l1-8 6 4 1-14q1-6 8-4l3 21q4-10 10-5l-6 18v26z"/><path class="d" d="M24 78h52v5H24z" opacity=".5"/><path class="l" d="M28 14l5 5m39-5-5 5"/>',
+  s4: '<path class="k" d="M50 8 92 82H8z" stroke-width="4"/><path class="b" d="M22 58q28-30 56 0-28 26-56 0z"/><circle class="a" cx="50" cy="57" r="12"/><circle class="d" cx="50" cy="57" r="5"/><path class="l" d="M50 20v12M36 34l5 7m23-7-5 7"/>',
+  s5: '<path class="a" d="M50 8q22 8 20 34 14 24 12 48-12-8-16 0-8-8-16 0-8-8-16 0-4-8-16 0-2-24 12-48Q28 16 50 8z"/><path class="d" d="M50 20q14 6 12 24-4 12-12 14-8-2-12-14-2-18 12-24z"/><path class="l" d="M36 62q-4 12-4 22m32-22q4 12 4 22"/><circle class="b" cx="14" cy="22" r="1.6"/><circle class="b" cx="86" cy="30" r="1.6"/><circle class="b" cx="80" cy="12" r="1.2"/>',
+  s6: '<circle class="k" cx="50" cy="26" r="17" stroke-width="7"/><path class="b" d="m50 17 8 9-8 9-8-9z"/><path class="a" d="M46 42h8v46h-8z"/><path class="a" d="M54 64h14v7H54zm0 14h18v8H54z"/><path class="l" d="M24 84q-8-22 2-40"/>',
+  s7: '<path class="b" d="M14 22q36-10 36 0v56Q18 68 14 22z"/><path class="a" d="M86 22q-36-10-36 0v56q32-10 36-56z"/><path class="d" d="M24 36q8-6 16 2-8 6-16-2zm52 0q-8-6-16 2 8 6 16-2z"/><path class="d" d="M28 52q10 14 22 10v5Q32 70 28 52zm44 14Q62 52 50 58v5q12-6 22 3z"/>',
+  s8: '<path class="a" d="M50 40Q42 10 18 14q-8 4-6 16 8-8 16 2 4 8 4 16z"/><path class="b" d="M50 40q8-30 32-26 8 4 6 16-8-8-16 2-4 8-4 16z"/><circle class="k" cx="12" cy="34" r="4"/><circle class="k" cx="88" cy="34" r="4"/><path class="b" d="M28 46q22-10 44 0 0 34-22 44-22-10-22-44z"/><path class="d" d="m35 54 12 4-10 5zm30 0-12 4 10 5zM36 70q14 10 28 0-4 14-14 14T36 70z"/>',
+  c1: '<path class="b" d="m26 30-6-22 16 10L50 4l14 14L80 8l-6 22z"/><path class="a" d="M28 34h44v14q0 34-22 44-22-10-22-44z"/><path class="d" d="M34 38h32v12q-16 10-32 0z"/><path class="b" d="m38 42 8 3-7 2zm24 0-8 3 7 2z"/><path class="l" d="M42 62v14m8-14v22m8-22v14"/>',
+  c2: '<path class="l" d="M18 92V12m64 80V12" stroke-width="4"/><path class="b" d="m18 2 6 14H12zm64 0 6 14H76z"/><path class="a" d="M50 18q14 9 26 8 0 44-26 60-26-16-26-60 12 1 26-8z"/><path class="d" d="M50 28q9 6 17 6-1 30-17 42-16-12-17-42 8 0 17-6z"/><path class="b" d="m38 58-3-18 8 6 7-10 7 10 8-6-3 18z"/>',
+  c3: '<path class="a" d="m50 4 9 26 25-14-14 25 26 9-26 9 14 25-25-14-9 26-9-26-25 14 14-25-26-9 26-9-14-25 25 14z"/><circle class="d" cx="50" cy="50" r="15"/><path class="b" d="m50 38 4 8 8 4-8 4-4 8-4-8-8-4 8-4z"/>',
+  c4: '<path class="b" d="M22 8h56v8H22zm0 76h56v8H22z"/><path class="k" d="M30 16q0 24 18 34-18 10-18 34m40-68q0 24-18 34 18 10 18 34" stroke-width="4"/><path class="a" d="M36 30h28q-4 12-14 18-10-6-14-18zm-2 54q2-12 16-16 14 4 16 16z"/><path class="l" d="M50 50v16"/>',
+  c5: '<path class="a" d="m14 72-6-44 22 18L50 12l20 34 22-18-6 44z"/><path class="b" d="M14 76h72v10H14z"/><path class="d" d="M32 60q18-18 36 0-18 14-36 0z"/><circle class="b" cx="50" cy="59" r="5"/><circle class="b" cx="8" cy="26" r="4"/><circle class="b" cx="50" cy="10" r="4"/><circle class="b" cx="92" cy="26" r="4"/>',
+  c6: '<path class="b" d="M50 6q20 12 38 10 0 52-38 78Q12 68 12 16q18 2 38-10z"/><path class="a" d="M50 16q15 8 29 8-2 40-29 60-27-20-29-60 14 0 29-8z"/><circle class="b" cx="50" cy="44" r="10"/><path class="l" d="M50 26v4m0 28v5M32 44h4m28 0h4M37 31l3 3m23-3-3 3M37 57l3-3m23 3-3-3"/>',
+  c7: '<path class="k" d="M50 8v14M22 18l8 12m48-12-8 12M6 42l14 6m74-6-14 6" stroke-width="4"/><path class="a" d="M22 62a28 28 0 0 1 56 0z"/><path class="b" d="M6 64h88v4H6z"/><path class="l" d="M18 76h30m10 0h22M32 86h38"/>',
+  c8: '<path class="a" d="M50 44Q46 16 14 18q4 26 36 26zM52 36q2-22 34-24-2 26-34 30z"/><path class="l" d="M50 70V40q0-8 6-12" stroke-width="3"/><path class="b" d="M50 60q16 12 0 28-16-16 0-28z"/><path class="k" d="M14 78q18-6 26 0m20 0q12-6 26 0"/>'
+};
+const artSvg = (id) => `<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${ART[id]}</svg>`;
+
+// Line icons used on buttons.
+const ICON = {
+  assault: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6m-3 3 4 4m-1 1 2-2"/>',
+  bastion: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>',
+  gambit: '<path d="M7 4v16m-4-4 4 4 4-4M17 20V4m-4 4 4-4 4 4"/>',
+  draw: '<rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>',
+  wager: '<path d="M12 2l7 10-7 10-7-10zM5 12h14"/>',
+  blood: '<path d="M12 3c5 5 7 8 7 11a7 7 0 0 1-14 0c0-3 2-6 7-11z"/>',
+  shadow: '<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>',
+  crown: '<path d="M4 18 3 7l5 4 4-7 4 7 5-4-1 11z"/>',
+  sound: '<path d="M4 9v6h4l5 4V5L8 9zM16 9q3 3 0 6m3-9q5 6 0 12"/>',
+  mute: '<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6m0-6-5 6"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>'
+};
+const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+
+// The door seal: seven wax drops around an eye. Broken seals split in two.
+function sealRing(broken, current) {
+  const drops = Array.from({ length: 7 }, (_, i) => {
+    const a = (i / 7) * Math.PI * 2 - Math.PI / 2;
+    const x = 100 + Math.cos(a) * 76;
+    const y = 100 + Math.sin(a) * 76;
+    const state = i < broken ? 'gone' : i === current ? 'now' : '';
+    return `<g class="drop ${state}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path class="wax" d="M0-15q8-3 11 4 7 4 3 11-1 9-9 9-5 7-12 3-9 0-9-8-5-7 1-12 3-8 15-7z"/><path class="mark" d="M0-7 5 0 0 7-5 0z"/><path class="crack" d="m-3-17 5 10-7 7 8 6-4 11"/></g>`;
+  }).join('');
+  return `<svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="r1" cx="100" cy="100" r="76"/><circle class="r2" cx="100" cy="100" r="54"/><path class="r2" d="m100 46 15.600 37.400L153 83l-27 30 11 39-37-19-37 19 11-39-27-30 37.400.4z" opacity=".35"/><path class="lid" d="M58 100q42-38 84 0-42 38-84 0z"/><circle class="iris" cx="100" cy="100" r="16"/><circle class="pupil" cx="100" cy="100" r="7"/>${drops}</svg>`;
+}
+
+// ---------- Saved progress (this browser only) ----------
+const SAVE_KEY = 'last_seal_v1';
+const save = Object.assign({ wins: 0, games: 0, streak: 0, best: 0, deeds: [], chapter: 0, patron: 'blood', level: 'easy', muted: false, daily: null, taught: false }, readSave());
+function readSave() {
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch (e) { return {}; }
+}
+function store() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* private mode: play on without saving */ }
+}
+
+// ---------- Sound: everything is synthesised, no files ----------
+let audio = null;
+let master = null;
+function wakeAudio() {
+  if (save.muted) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  if (!audio) {
+    audio = new Ctx();
+    master = audio.createGain();
+    master.gain.value = 0.5;
+    master.connect(audio.destination);
+    startDrone();
+  }
+  if (audio.state === 'suspended') audio.resume();
+}
+function startDrone() {
+  const out = audio.createGain();
+  out.gain.value = 0.05;
+  const low = audio.createBiquadFilter();
+  low.type = 'lowpass';
+  low.frequency.value = 320;
+  [55, 55.4, 82.5, 98].forEach((f) => {
+    const o = audio.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.value = f;
+    o.connect(low);
+    o.start();
+  });
+  const lfo = audio.createOscillator();
+  const depth = audio.createGain();
+  lfo.frequency.value = 0.07;
+  depth.gain.value = 140;
+  lfo.connect(depth).connect(low.frequency);
+  lfo.start();
+  low.connect(out).connect(master);
+}
+function tone(freq, at, len, type = 'sine', vol = 0.2, to = freq) {
+  const t = audio.currentTime + at;
+  const o = audio.createOscillator();
+  const g = audio.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  o.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(g).connect(master);
+  o.start(t);
+  o.stop(t + len + 0.05);
+}
+function noise(at, len, freq, vol = 0.3) {
+  const t = audio.currentTime + at;
+  const buf = audio.createBuffer(1, audio.sampleRate * len, audio.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
+  const s = audio.createBufferSource();
+  const f = audio.createBiquadFilter();
+  const g = audio.createGain();
+  s.buffer = buf;
+  f.type = 'bandpass';
+  f.frequency.value = freq;
+  g.gain.value = vol;
+  s.connect(f).connect(g).connect(master);
+  s.start(t);
+}
+// Notes follow the Hijaz scale on D, for an Eastern colour.
+const SOUNDS = {
+  tap: () => tone(587, 0, 0.09, 'triangle', 0.08),
+  pick: () => { noise(0, 0.08, 2600, 0.15); tone(440, 0, 0.1, 'triangle', 0.07); },
+  draw: () => [0, 0.11].forEach((t) => noise(t, 0.12, 1900, 0.3)),
+  flip: () => noise(0, 0.22, 1300, 0.5),
+  hit: () => { tone(130, 0, 0.45, 'sine', 0.6, 38); noise(0, 0.25, 500, 0.7); },
+  seal: () => { noise(0, 0.12, 3200, 0.5); noise(0.08, 0.3, 800, 0.5); [294, 311, 370].forEach((f, i) => tone(f, 0.2 + i * 0.13, 1.1, 'triangle', 0.1)); },
+  win: () => [294, 370, 440].forEach((f, i) => tone(f, i * 0.09, 0.5, 'triangle', 0.16)),
+  lose: () => [311, 294, 220].forEach((f, i) => tone(f, i * 0.12, 0.55, 'triangle', 0.13)),
+  pact: () => { tone(147, 0, 0.9, 'sawtooth', 0.12, 587); noise(0.1, 0.5, 2000, 0.2); },
+  victory: () => [294, 311, 370, 392, 440, 587].forEach((f, i) => tone(f, i * 0.14, 0.9, 'triangle', 0.17)),
+  defeat: () => [294, 277, 233, 147].forEach((f, i) => tone(f, i * 0.24, 1.1, 'triangle', 0.15))
+};
+function play(name) {
+  if (save.muted || !audio) return;
+  try { SOUNDS[name](); } catch (e) { /* sound is a bonus */ }
+}
+function buzz(ms) {
+  if (!save.muted && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) { /* not supported */ } }
+}
+
+// ---------- Sparks and dust ----------
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = document.getElementById('fx');
+const pen = cv.getContext('2d');
+let sparks = [];
+const dust = Array.from({ length: 34 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.6, v: 0.00012 + Math.random() * 0.0003, p: Math.random() * 6 }));
+function fitCanvas() {
+  const k = Math.min(devicePixelRatio || 1, 2);
+  cv.width = innerWidth * k;
+  cv.height = innerHeight * k;
+  pen.setTransform(k, 0, 0, k, 0, 0);
+}
+function burst(el, color, count = 26) {
+  if (calm || !el) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = 1.5 + Math.random() * 6;
+    sparks.push({ x: r.x + r.width / 2, y: r.y + r.height / 2, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1.5, life: 1, size: 2 + Math.random() * 4, color });
+  }
+}
+function paint(t) {
+  if (!document.hidden) {
+    pen.clearRect(0, 0, innerWidth, innerHeight);
+    pen.fillStyle = '#e9b765';
+    dust.forEach((d) => {
+      d.y -= d.v;
+      if (d.y < -0.02) d.y = 1.02;
+      pen.globalAlpha = 0.12 + 0.2 * Math.abs(Math.sin(t / 1800 + d.p));
+      pen.beginPath();
+      pen.arc((d.x + Math.sin(t / 5000 + d.p) * 0.02) * innerWidth, d.y * innerHeight, d.r, 0, 7);
+      pen.fill();
+    });
+    sparks = sparks.filter((p) => p.life > 0);
+    sparks.forEach((p) => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life -= 0.022;
+      pen.globalAlpha = Math.max(0, p.life);
+      pen.fillStyle = p.color;
+      pen.save();
+      pen.translate(p.x, p.y);
+      pen.rotate(p.life * 8);
+      pen.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      pen.restore();
+    });
+    pen.globalAlpha = 1;
+  }
+  requestAnimationFrame(paint);
+}
+addEventListener('resize', fitCanvas);
+fitCanvas();
+if (!calm) requestAnimationFrame(paint);
+
+// ---------- Small helpers ----------
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const SITE = 'https://mazzenihab.github.io/THE-LAST-SEAL/';
+let view = 'home';
+let role = 'host';
+let toastTimer = 0;
+
+const mySide = () => match[role];
+const foeSide = () => match[role === 'host' ? 'guest' : 'host'];
+const foeRole = () => (role === 'host' ? 'guest' : 'host');
+const isGuest = () => match && match.kind === 'online' && role === 'guest';
+const isHostOnline = () => match && match.kind === 'online' && role === 'host';
+
+function toast(text) {
+  clearTimeout(toastTimer);
+  $('toast').textContent = text;
+  $('toast').classList.remove('hidden');
+  toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 3200);
+}
+function openSheet(html) {
+  $('sheet').innerHTML = html;
+  if (!$('sheet').open) $('sheet').showModal();
+}
+function closeSheet() { if ($('sheet').open) $('sheet').close(); }
+
+function cardHtml(c, attrs = '', tag = 'button') {
+  return `<${tag} class="card ${c.house}" ${attrs}><span class="num">${L(c.power, c.power)}</span><svg class="ic house" viewBox="0 0 24 24" aria-hidden="true">${ICON[c.house]}</svg>${artSvg(c.id)}<span class="words"><span class="name">${T(c.name)}</span><span class="tx">${T(c.text)}</span></span></${tag}>`;
+}
+
+// ---------- Home ----------
+function rank() { return T([...RANKS].reverse().find(([n]) => save.wins >= n)[1]); }
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const dailyDone = () => save.daily && save.daily.date === today();
+
+function renderTop() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('brand').textContent = view === 'home' ? '' : L('الختم الأخير', 'The Last Seal');
+  $('backBtn').classList.toggle('hidden', view === 'home');
+  $('backBtn').innerHTML = icon('back') + L('الرئيسية', 'Home');
+  $('soundBtn').innerHTML = icon(save.muted ? 'mute' : 'sound');
+  $('soundBtn').setAttribute('aria-label', save.muted ? L('شغّل الصوت', 'Turn sound on') : L('اكتم الصوت', 'Mute sound'));
+  $('langBtn').textContent = lang === 'ar' ? 'English' : 'عربي';
+}
+
+function renderHome() {
+  $('heroRing').innerHTML = sealRing(Math.min(6, save.wins % 7), Math.min(6, save.wins % 7));
+  $('title').textContent = L('الختم الأخير', 'The Last Seal');
+  $('subtitle').textContent = L('ميثاق الظلال', 'Covenant of Shadows');
+  $('lead').textContent = L(
+    'سبعة أختام بينك وبين الباب. كل ختم ينكسر يكشف قاعدة لا يعرفها أحد قبلك. ورقة واحدة، وضعية واحدة، وخصم يفكر فيما تفكر فيه.',
+    'Seven seals stand between you and the door. Each one that breaks reveals a rule no one knew. One card, one stance, and a rival guessing what you are guessing.');
+  $('playBtn').textContent = save.taught ? L('ابدأ مبارزة', 'Start a duel') : L('تعلّم والعب (دقيقة واحدة)', 'Learn and play (one minute)');
+  const next = CHAPTERS[Math.min(save.chapter, 3)];
+  const modes = [
+    ['story', 'story', L('القصة', 'Story'), L('أربعة حراس، ولكل حارس قاعدة خاصة به. اكتشف من أغلق الباب.', 'Four keepers, each with a rule of their own. Find out who closed the door.'), save.chapter >= 4 ? L('اكتملت', 'Complete') : L(`التالي: ${next.name[0]}`, `Next: ${next.name[1]}`)],
+    ['duel', '', L('مبارزة', 'Duel'), L('مباراة سريعة ضد الخصم الآلي بثلاثة مستويات.', 'A quick match against the computer, at three levels.'), L('حوالي 4 دقائق', 'About 4 minutes')],
+    ['daily', '', L('تحدي اليوم', 'Daily seal'), L('نفس الأوراق والأختام لكل اللاعبين. محاولة واحدة في اليوم.', 'The same cards and seals for everyone. One try a day.'), dailyDone() ? L('لعبته اليوم. شارك نتيجتك', 'Played today. Share your result') : L('بانتظارك', 'Waiting for you')],
+    ['online', '', L('مع صديق', 'With a friend'), L('ابعت رابط لصديقك والعبوا من جهازين.', 'Send a link and play from two devices.'), L('بدون حساب', 'No account needed')],
+    ['learn', '', L('تعلّم اللعب', 'Learn to play'), L('جولة واحدة موجهة تشرح كل شيء على الطاولة.', 'One guided round that explains everything on the table.'), L('دقيقة واحدة', 'One minute')]
+  ];
+  $('modes').innerHTML = modes.map(([act, cls, name, text, meta]) => `<button class="mode ${cls}" data-act="${act}"><strong>${name}</strong><span>${text}</span><em>${meta}</em></button>`).join('');
+
+  $('pactTitle').textContent = L('اختر عهدك', 'Choose your pact');
+  $('pactNote').textContent = L('قوة واحدة ترافقك في كل المباريات، وتستخدمها مرة واحدة في المباراة.', 'One power that follows you into every match. It works once per match.');
+  $('pacts').innerHTML = Object.entries(PATRONS).map(([id, p]) => `<button class="pact ${id}" data-act="patron" data-v="${id}" aria-pressed="${save.patron === id}">${icon(id)}<strong>${T(p.name)}</strong><span>${T(p.text)}</span></button>`).join('');
+
+  const book = (rows) => `<dl class="book">${rows.map((r) => `<div><dt>${r.icon ? icon(r.icon) : ''}${T(r.name)}</dt><dd>${T(r.text)}</dd></div>`).join('')}</dl>`;
+  $('bookTitle').textContent = L('كتاب الأسرار', 'Book of secrets');
+  $('bookNote').textContent = L(
+    'يبدأ كل لاعب بـ 10 أرواح و5 أوراق. في كل جولة يختار اللاعبان سراً ورقة ووضعية، ثم تُكشف الورقتان. الأقوى يفوز، والخاسر يفقد روحين. بعد 7 جولات يفوز صاحب الأرواح الأكثر.',
+    'Each player starts with 10 souls and 5 cards. Every round, both secretly pick a card and a stance, then reveal. The stronger card wins and the loser loses 2 souls. After 7 rounds, whoever has more souls wins.');
+  $('book').innerHTML =
+    `<h3>${L('الوضعيات', 'Stances')}</h3>${book(STANCES.map((s) => ({ ...s, icon: s.id })))}` +
+    `<h3>${L('القوى الخاصة', 'Special powers')}</h3>${book(POWERS.map((p, i) => ({ ...p, icon: ['draw', 'wager', save.patron][i] })))}` +
+    `<h3>${L('الأختام', 'The seals')}</h3><p class="note">${L('الأول هادئ والسابع هو الختم الأخير دائماً. الخمسة بينهما عشوائية، ولا تعرف الختم إلا لحظة انكساره.', 'The first is quiet and the seventh is always the Last Seal. The five between are random, and you only learn each one as it breaks.')}</p>${book(Object.values(OMENS))}`;
+  $('cardsTitle').textContent = L('الأوراق الأربع والعشرون', 'The twenty-four cards');
+  $('shelves').innerHTML = Object.entries(HOUSES).map(([id, h]) => `<h3>${L(`بيت ${h.name[0]}`, `House of ${h.name[1]}`)}</h3><p class="note">${T(h.about)}</p><div class="shelf" tabindex="0">${CARDS.filter((c) => c.house === id).map((c) => cardHtml(c, '', 'div')).join('')}</div>`).join('');
+
+  $('deedsTitle').textContent = L('سجلك', 'Your record');
+  $('score').innerHTML = [[rank(), L('لقبك', 'your title')], [L(save.wins, save.wins), L('فوز', 'wins')], [L(save.streak, save.streak), L('متتالية الآن', 'in a row now')], [L(save.best, save.best), L('أفضل سلسلة', 'best streak')]].map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('');
+  $('deeds').innerHTML = DEEDS.map(([id, name, text]) => `<div class="deed ${save.deeds.includes(id) ? 'on' : ''}"><i></i><span><b>${T(name)}</b><small>${T(text)}</small></span></div>`).join('');
+  $('foot').textContent = L('تقدمك محفوظ على هذا المتصفح فقط. من تصميم مازن إيهاب.', 'Your progress is saved in this browser only. Created by Mazen Ehab.');
+}
+
+// ---------- Screens ----------
+function show(next) {
+  view = next;
+  ['home', 'duel', 'end'].forEach((v) => $(v).classList.toggle('hidden', v !== next));
+  render();
+  scrollTo(0, 0);
+}
+function render() {
+  renderTop();
+  if (view === 'home') renderHome();
+  if (view === 'duel' && match) renderDuel();
+  if (view === 'end' && match) renderEnd();
+}
+
+// ---------- Starting matches ----------
+let seenRound = '';
+let revealKey = '';
+let revealing = false;
+let deadline = 0;
+
+function begin(opts) {
+  closeSheet();
+  if (opts.kind !== 'online') leaveRoom();
+  role = 'host';
+  seed = opts.seed ?? null;
+  createMatch({ hostPatron: save.patron, ...opts });
+  enterDuel();
+}
+function enterDuel() {
+  revealKey = '';
+  revealing = false;
+  seenRound = '';
+  $('coach').classList.add('hidden');
+  show('duel');
+}
+
+function duelSheet() {
+  openSheet(`<h2>${L('اختر خصمك', 'Choose your rival')}</h2><div class="list">${LEVELS.map((l) => `<button class="row" data-act="level" data-v="${l.id}"><strong>${T(l.name)}</strong><span>${T(l.text)}</span></button>`).join('')}</div><button class="quiet" data-act="close">${L('رجوع', 'Back')}</button>`);
+}
+function storySheet() {
+  openSheet(`<h2>${L('ما وراء الباب', 'Behind the door')}</h2><p>${L('اهزم كل حارس لتفتح الفصل التالي.', 'Beat each keeper to open the next chapter.')}</p><div class="list">${CHAPTERS.map((c, i) => `<button class="row" data-act="chapter" data-v="${i}" ${i > save.chapter ? 'disabled' : ''}><strong>${L(`${i + 1}. ${c.name[0]}`, `${i + 1}. ${c.name[1]}`)}</strong><span>${i > save.chapter ? L('مغلق', 'Locked') : T(c.rule)}</span>${i < save.chapter ? `<em>${L('هزمته', 'Beaten')}</em>` : ''}</button>`).join('')}</div><button class="quiet" data-act="close">${L('رجوع', 'Back')}</button>`);
+}
+function chapterSheet(i) {
+  const c = CHAPTERS[i];
+  openSheet(`<h2>${T(c.name)}</h2><p style="color:var(--bone);font-size:17px;line-height:1.9">${T(c.intro)}</p><div class="omen"><span><b>${L('قاعدة الحارس', 'The keeper’s rule')}</b>${T(c.rule)}</span></div><button class="main-btn" data-act="fight" data-v="${i}">${L('واجه الحارس', 'Face the keeper')}</button>`);
+}
+const marks = (d) => d.marks.map((m) => ({ W: '◆', L: '◇', D: '·' }[m])).join(' ');
+function dailySheet() {
+  const head = `<h2>${L('تحدي اليوم', 'Daily seal')}</h2>`;
+  if (!dailyDone()) {
+    openSheet(`${head}<p>${L('كل اللاعبين يأخذون نفس الأوراق ونفس الأختام ونفس الخصم اليوم. معك محاولة واحدة، والخروج من المباراة يُحسب خسارة.', 'Everyone gets the same cards, seals and rival today. You have one try, and leaving the match counts as a loss.')}</p><button class="main-btn" data-act="playDaily">${L('ابدأ المحاولة', 'Start your try')}</button>`);
+    return;
+  }
+  const d = save.daily;
+  openSheet(`${head}<p>${d.marks.length ? L(`أرواحك ${d.me}، وأرواح الخصم ${d.foe}`, `Your souls ${d.me}, rival souls ${d.foe}`) : L('خرجت قبل نهاية المباراة.', 'You left before the match ended.')}</p><p style="font-size:26px;color:var(--lamp);text-align:center">${marks(d)}</p><button class="main-btn" data-act="share">${L('شارك النتيجة', 'Share the result')}</button><p class="status">${L('تحدي جديد كل يوم بعد منتصف الليل.', 'A new challenge opens after midnight.')}</p>`);
+}
+async function shareText(text) {
+  try {
+    if (navigator.share) { await navigator.share({ text }); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ($('sheet').open ? $('sheet') : document.body).appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  toast(L('تم النسخ. الصقه في أي محادثة.', 'Copied. Paste it into any chat.'));
+}
+
+// ---------- Seal opening ----------
+function showSeal() {
+  const key = match.id + match.round;
+  if (seenRound === key) return;
+  seenRound = key;
+  deadline = Date.now() + 60000;
+  const o = OMENS[currentOmen()];
+  const wax = (c) => `<svg class="${c}" viewBox="-20 -20 40 40" aria-hidden="true"><path class="w" d="M0-17q9-3 12 5 8 4 3 12-1 10-10 10-5 8-13 3-10 0-10-9-5-7 1-13 4-9 17-8z"/><path class="m" d="M-9 0Q0-9 9 0 0 9-9 0zM0-3a3 3 0 1 0 .1 0"/></svg>`;
+  const veil = $('veil');
+  veil.innerHTML = `<div class="half">${wax('l')}${wax('r')}</div><h2>${T(o.name)}</h2><p>${T(o.text)}</p><small>${L(`الختم ${match.round} من 7. اضغط للمتابعة`, `Seal ${match.round} of 7. Tap to continue`)}</small>`;
+  veil.classList.remove('hidden');
+  play('seal');
+  buzz(match.round === 7 ? [60, 60, 120] : 30);
+  const id = setTimeout(hideSeal, match.round === 7 ? 4200 : 3400);
+  veil.dataset.timer = id;
+}
+function hideSeal() {
+  clearTimeout(+$('veil').dataset.timer);
+  $('veil').classList.add('hidden');
+  if (match && match.kind === 'tutorial') coach();
+}
+
+// ---------- Duel ----------
+function foeName() {
+  if (match.kind === 'online') return L('صديقك', 'Your friend');
+  if (match.boss) return T(CHAPTERS.find((c) => c.id === match.boss).name);
+  return T(LEVELS.find((l) => l.id === match.level).name);
+}
+const signed = (n) => `\u2066${n > 0 ? '+' : n < 0 ? '−' : ''}${L(Math.abs(n), Math.abs(n))}\u2069`;
+
+function renderSouls(me, foe) {
+  const pips = (n) => Array.from({ length: Math.max(10, n) }, (_, i) => `<i class="${i < n ? '' : 'lost'}"></i>`).join('');
+  $('meN').textContent = L(me, me);
+  $('foeN').textContent = L(foe, foe);
+  $('mePips').innerHTML = pips(me);
+  $('foePips').innerHTML = pips(foe);
+}
+
+function renderDuel() {
+  const me = mySide();
+  const foe = foeSide();
+  const omen = OMENS[currentOmen()];
+  const resolved = match.phase === 'resolved';
+  const linked = match.kind !== 'online' || online;
+  $('meName').textContent = L('أنت', 'You');
+  $('foeName').textContent = foeName();
+  $('duelRing').innerHTML = sealRing(match.round, match.round);
+  $('omen').innerHTML = `<span><b>${T(omen.name)}</b><small>${T(omen.text)}</small></span><span class="t" id="clock"></span>`;
+  const boss = match.boss && CHAPTERS.find((c) => c.id === match.boss);
+  $('boss').textContent = boss ? T(boss.rule) : '';
+  $('foeSlotName').textContent = foe.locked && !resolved ? L('الخصم جاهز', 'Rival is ready') : foeName();
+  $('meSlotName').textContent = L('ورقتك', 'Your card');
+
+  $('controls').classList.toggle('hidden', resolved);
+  $('result').classList.toggle('hidden', !resolved);
+  $('emotes').innerHTML = match.kind === 'online' ? EMOTES.map((e, i) => `<button data-act="emote" data-v="${i}">${T(e)}</button>`).join('') : '';
+  const btn = $('lockBtn');
+
+  if (!resolved) {
+    renderSouls(me.souls, foe.souls);
+    const chosen = me.hand.find((c) => c.uid === me.selected) || me.hand[0];
+    $('meCard').className = '';
+    $('foeCard').className = '';
+    $('meCard').innerHTML = cardHtml(chosen, '', 'div');
+    $('foeCard').innerHTML = `<div class="card back">${sealRing(0, -1)}</div>`;
+    const seen = match.peek && match.peek[role];
+    $('peek').innerHTML = seen ? `${icon('eye')}${L('في يد الخصم:', 'In the rival hand:')} ${seen.map((c) => L(`${c.name[0]} (${c.power})`, `${c.name[1]} (${c.power})`)).join(L('، ', ', '))}` : '';
+    $('stances').innerHTML = STANCES.map((s) => `<button class="opt" data-act="stance" data-v="${s.id}" aria-pressed="${me.stance === s.id}" ${me.locked ? 'disabled' : ''}>${icon(s.id)}${T(s.name)}</button>`).join('');
+    const p = PATRONS[me.patron];
+    $('powers').innerHTML =
+      `<button class="opt pow" data-act="double" ${me.locked || me.usedDouble || !me.doubleDrawsLeft ? 'disabled' : ''}>${icon('draw')}${L(`سحب مزدوج (${me.doubleDrawsLeft})`, `Double draw (${me.doubleDrawsLeft})`)}</button>` +
+      `<button class="opt pow" data-act="wager" aria-pressed="${me.wager}" ${me.locked ? 'disabled' : ''}>${icon('wager')}${L('رهان الروح', 'Soul wager')}</button>` +
+      `<button class="opt pow" data-act="pact" aria-pressed="${me.pactOn}" ${me.locked || !me.pactLeft ? 'disabled' : ''}>${icon(me.patron)}${T(p.act)}</button>`;
+    $('hint').textContent = me.pactOn ? T(p.text)
+      : me.wager ? L('فوزك يكلفه روحاً إضافية، وخسارتك تكلفك روحاً إضافية.', 'A win costs them 1 more soul. A loss costs you 1 more.')
+        : T(STANCES.find((s) => s.id === me.stance).short);
+    const pos = $('hand').scrollLeft;
+    $('hand').innerHTML = me.hand.map((c) => cardHtml(c, `data-act="card" data-v="${c.uid}" aria-pressed="${c.uid === me.selected}" ${me.locked ? 'disabled' : ''}`)).join('');
+    $('hand').scrollLeft = pos;
+    btn.disabled = me.locked;
+    btn.textContent = !linked ? L('بانتظار اتصال الخصم...', 'Waiting for your rival to connect...')
+      : me.locked ? L('بانتظار الخصم...', 'Waiting for your rival...') : L('اكشف الأوراق', 'Reveal the cards');
+    showSeal();
+    return;
+  }
+
+  $('peek').textContent = '';
+  const c = match.lastClash;
+  const mine = c[role];
+  const theirs = c[foeRole()];
+  const key = match.id + c.round;
+  const finish = () => {
+    revealing = false;
+    const won = c.winner === role;
+    const draw = c.winner === 'draw';
+    renderSouls(me.souls, foe.souls);
+    $('meCard').classList.add(won ? 'won' : draw ? 'even' : 'fell');
+    $('foeCard').classList.add(won ? 'fell' : draw ? 'even' : 'won');
+    $('resultTitle').textContent = draw ? L('تعادل', 'A draw') : won ? L('كسبت الجولة', 'You win the round') : L('خسرت الجولة', 'You lose the round');
+    $('resultText').textContent = describe(c);
+    btn.disabled = match.kind === 'online' && (me.ready || !online);
+    btn.textContent = !linked ? L('بانتظار اتصال الخصم...', 'Waiting for your rival to connect...')
+      : me.ready ? L('بانتظار الخصم...', 'Waiting for your rival...')
+        : isOver() ? L('النتيجة النهائية', 'Final result') : L('اكسر الختم التالي', 'Break the next seal');
+  };
+
+  const stanceName = (s) => T(STANCES.find((x) => x.id === s.stance).name);
+  $('meSlotName').textContent = stanceName(mine);
+  $('foeSlotName').textContent = stanceName(theirs);
+  if (revealKey === key) {
+    if (!revealing) finish();
+    return;
+  }
+  revealKey = key;
+  revealing = true;
+  $('meCard').innerHTML = cardHtml(mine.card, '', 'div');
+  $('foeCard').innerHTML = cardHtml(theirs.card, '', 'div');
+  $('meCard').className = 'lunge-a';
+  $('foeCard').className = 'flip lunge-b';
+  $('resultTitle').textContent = '';
+  $('resultText').textContent = '';
+  renderSouls(me.souls - mine.delta, foe.souls - theirs.delta);
+  btn.disabled = true;
+  btn.textContent = L('...', '...');
+  play('flip');
+  const at = calm ? 0 : 900;
+  setTimeout(() => {
+    if (revealKey !== key || !match) return;
+    $('meCard').className = '';
+    $('foeCard').className = '';
+    if (c.winner !== 'draw') {
+      const won = c.winner === role;
+      play('hit');
+      setTimeout(() => play(won ? 'win' : 'lose'), 260);
+      buzz(won ? 40 : [40, 40, 90]);
+      burst(won ? $('foeCard') : $('meCard'), won ? '#ff8f7d' : '#e9b765', 20 + c.damage * 10);
+      if (c.damage >= 2 && !calm) {
+        $('duel').classList.add('shake');
+        setTimeout(() => $('duel').classList.remove('shake'), 420);
+      }
+    }
+    finish();
+    if (match.kind === 'tutorial') coach();
+  }, at);
+}
+
+function describe(c) {
+  const mine = c[role];
+  const theirs = c[foeRole()];
+  const iWon = c.winner === role;
+  const [w, l] = iWon ? [mine, theirs] : [theirs, mine];
+  const name = (s) => L(`«${s.card.name[0]}»`, s.card.name[1]);
+  const lines = [{
+    ability: () => L(`قدرة ${name(w)} أسقطت ${name(l)} مهما كانت القوة.`, `${name(w)} took down ${name(l)}, whatever their power.`),
+    low: () => L(`الرقم الأصغر يفوز: ${w.num} ضد ${l.num}.`, `The lower number wins: ${w.num} against ${l.num}.`),
+    power: () => L(`القوة الأكبر تفوز: ${w.pow} ضد ${l.pow}.`, `The higher power wins: ${w.pow} against ${l.pow}.`),
+    tieAssault: () => L('تساوت الورقتان، والهجوم يكسب التعادل.', 'The cards were tied, and Assault wins ties.'),
+    tieAbility: () => L(`تساوت الورقتان، و${name(w)} يكسب التعادل.`, `The cards were tied, and ${name(w)} wins ties.`),
+    draw: () => L('لم يتفوق أحد.', 'Neither card came out ahead.')
+  }[c.reason]()];
+  if (mine.silenced && c.omen !== 'silence') lines.push(L('قدرة ورقتك كانت معطلة.', 'Your card ability was off.'));
+  if (theirs.pact) lines.push(L(`الخصم استخدم ${PATRONS[theirs.pact].name[0]}.`, `Your rival used the ${PATRONS[theirs.pact].name[1]}.`));
+  if (theirs.wager) lines.push(L('الخصم راهن بروحه.', 'Your rival wagered a soul.'));
+  lines.push(`${L('أرواحك', 'Your souls')} ${signed(mine.delta)}  |  ${L('أرواح الخصم', 'Rival souls')} ${signed(theirs.delta)}`);
+  return lines.join('\n');
+}
+
+// ---------- Player actions ----------
+function lockIn() {
+  const me = mySide();
+  if (!match || me.locked || match.phase !== 'select') return;
+  if (isGuest()) {
+    me.locked = sendNet({ t: 'MOVE', round: match.round, card: me.selected, stance: me.stance, wager: me.wager, pact: me.pactOn });
+    renderDuel();
+    return;
+  }
+  me.locked = true;
+  if (match.kind !== 'online') {
+    if (match.kind === 'tutorial' && match.round === 1) match.guest.locked = true;
+    else chooseAI();
+    computeClash();
+  } else if (match.guest.locked) {
+    computeClash();
+  }
+  renderDuel();
+  broadcast();
+}
+function goOn() {
+  if (!match || match.phase !== 'resolved' || revealing) return;
+  if (isGuest()) {
+    mySide().ready = sendNet({ t: 'NEXT', round: match.round });
+    renderDuel();
+    return;
+  }
+  if (isHostOnline()) {
+    match.host.ready = true;
+    if (match.guest.ready) advanceRound();
+  } else {
+    advanceRound();
+  }
+  afterAdvance();
+  broadcast();
+}
+function afterAdvance() {
+  if (match.phase === 'finished') finishMatch();
+  else renderDuel();
+}
+
+// ---------- Guided first round ----------
+let step = 0;
+const LESSON = [
+  ['hud', ['أرواحك وأرواح خصمك', 'Souls'], ['لكل لاعب 10 أرواح، والدائرة في النص هي الأختام السبعة. بعد الختم السابع يفوز صاحب الأرواح الأكثر.', 'Each player has 10 souls. The ring in the middle is the seven seals. After the seventh, whoever has more souls wins.']],
+  ['omen', ['ختم الجولة', 'The round’s seal'], ['كل جولة ينكسر ختم ويفرض قاعدة جديدة عليكما. الأول هادئ، وبعده المفاجآت.', 'Every round a seal breaks and sets a new rule for both of you. The first is quiet. The surprises come next.']],
+  ['stances', ['اختر: مناورة', 'Pick Gambit'], ['خصمك سيلعب ورقة قوية. المناورة تقلب القاعدة: الرقم الأصغر يفوز. اضغط عليها.', 'Your rival is about to play a strong card. Gambit flips the rule so the lower number wins. Tap it.'], 'stance'],
+  ['hand', ['اختر ورقة رقمها صغير', 'Pick a low card'], ['اضغط على «مفتاح الظل» رقم 4. وعليه هدية: روح إضافية فور لعبه.', 'Tap Shadow Key, number 4. It comes with a gift: 1 soul as soon as you play it.'], 'card'],
+  ['lockBtn', ['اكشف', 'Reveal'], ['الاختيار سري حتى هذه اللحظة. اضغط الزر.', 'Both choices are secret until now. Press the button.'], 'lock'],
+  ['result', ['هذه هي اللعبة', 'That is the game'], ['هنا تعرف دائماً لماذا فزت أو خسرت. جرّب الآن السحب المزدوج ورهان الروح وعهدك. أكمل المباراة، الخصم سهل.', 'This box always tells you why you won or lost. Next, try double draw, the soul wager and your pact. Finish the match: this rival is easy.']]
+];
+function startLesson() {
+  begin({ kind: 'tutorial', level: 'easy' });
+  const give = (side, ids) => { side.hand = ids.map((id) => ({ ...cardById(id), uid: `${id}_${++uidCount}` })); side.selected = side.hand[0].uid; };
+  give(match.host, ['b5', 's6', 'c4', 'b4', 's3']);
+  give(match.guest, ['c2', 'b5', 's3', 'c5', 'b6']);
+  match.guest.stance = 'assault';
+  step = 0;
+  renderDuel();
+}
+function coach() {
+  document.querySelectorAll('.lit').forEach((e) => e.classList.remove('lit'));
+  const s = LESSON[step];
+  if (!s || match.kind !== 'tutorial' || (step === 5 && match.phase !== 'resolved') || (match.round > 1)) {
+    $('coach').classList.add('hidden');
+    return;
+  }
+  const target = $(s[0]);
+  target.classList.add('lit');
+  $('coach').innerHTML = `<b>${T(s[1])}</b>${T(s[2])}<div class="pair"><button class="skip" data-act="skipLesson">${L('تخطي الشرح', 'Skip')}</button>${s[3] ? '' : `<button data-act="nextStep">${step === 5 ? L('فهمت', 'Got it') : L('التالي', 'Next')}</button>`}</div>`;
+  $('coach').classList.remove('hidden');
+  target.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  $('coach').classList.toggle('up', step >= 2 && step <= 5);
+}
+function lessonDid(what) {
+  if (match.kind === 'tutorial' && match.round === 1 && LESSON[step] && LESSON[step][3] === what) {
+    step += 1;
+    if (what !== 'lock') coach();
+    else $('coach').classList.add('hidden');
+  }
+}
+// During the lesson only the highlighted choice works.
+function lessonBlocks(what, value) {
+  if (match.kind !== 'tutorial' || match.round > 1 || step > 4) return false;
+  const want = { 2: ['stance', 'gambit'], 3: ['card', match.host.hand[1].uid], 4: ['lock', undefined] }[step];
+  return !want || want[0] !== what || want[1] !== value;
+}
+
+// ---------- End of a match ----------
+let newDeeds = [];
+function finishMatch() {
+  const me = mySide();
+  const foe = foeSide();
+  const won = me.souls > foe.souls;
+  const lost = me.souls < foe.souls;
+  newDeeds = [];
+  const earn = (id, ok) => { if (ok && !save.deeds.includes(id)) { save.deeds.push(id); newDeeds.push(id); } };
+  const mineWins = match.history.filter((c) => c.winner === role);
+  save.games += 1;
+  if (won) {
+    save.wins += 1;
+    save.streak += 1;
+    save.best = Math.max(save.best, save.streak);
+  } else if (lost) {
+    save.streak = 0;
+  }
+  earn('first', won);
+  earn('streak', save.streak >= 3);
+  earn('jester', mineWins.some((c) => c.reason === 'ability' && c[role].card.id === 's8'));
+  earn('cinder', mineWins.some((c) => c.reason === 'ability' && c[role].card.id === 'b8'));
+  earn('whole', won && me.souls >= 10);
+  earn('comeback', won && me.low <= 2);
+  earn('gambler', mineWins.filter((c) => c[role].wager).length >= 2);
+  earn('priest', won && match.kind === 'duel' && match.level === 'hard');
+  earn('daily', won && match.kind === 'daily');
+  earn('friend', won && match.kind === 'online');
+  if (match.kind === 'story' && won) {
+    const i = CHAPTERS.findIndex((c) => c.id === match.boss);
+    save.chapter = Math.max(save.chapter, i + 1);
+    earn('story', i === 3);
+  }
+  if (match.kind === 'daily') {
+    save.daily = { date: match.date, me: me.souls, foe: foe.souls, marks: match.history.map((c) => (c.winner === 'draw' ? 'D' : c.winner === role ? 'W' : 'L')) };
+  }
+  if (match.kind === 'tutorial') save.taught = true;
+  store();
+  seed = null;
+  $('coach').classList.add('hidden');
+  play(won ? 'victory' : 'defeat');
+  show('end');
+  if (won) setTimeout(() => burst($('endTitle'), '#e9b765', 70), 200);
+}
+
+function renderEnd() {
+  const me = mySide();
+  const foe = foeSide();
+  const won = me.souls > foe.souls;
+  const draw = me.souls === foe.souls;
+  const story = match.kind === 'story';
+  const ch = story && CHAPTERS.findIndex((c) => c.id === match.boss);
+  $('endRing').innerHTML = sealRing(won ? 7 : match.history.length - 1, -1);
+  $('endTitle').textContent = draw ? L('الباب لم يقرر', 'The door is undecided') : won ? L('انفتح الباب', 'The door opens') : L('بقي الباب مغلقاً', 'The door stays shut');
+  $('endText').textContent = L(`أرواحك ${me.souls}، وأرواح الخصم ${foe.souls}`, `Your souls ${me.souls}, rival souls ${foe.souls}`);
+  $('tale').textContent = story && won ? T(CHAPTERS[ch].win) : '';
+  $('earned').innerHTML = newDeeds.map((id) => DEEDS.find((d) => d[0] === id)).map(([, n, t]) => `<div class="deed on" style="text-align:start;margin:8px 0"><i></i><span><b>${L(`إنجاز جديد: ${n[0]}`, `New deed: ${n[1]}`)}</b><small>${T(t)}</small></span></div>`).join('');
+  $('log').innerHTML = match.history.map((c) => {
+    const r = c.winner === 'draw' ? 'D' : c.winner === role ? 'W' : 'L';
+    return `<div><span>${T(c[role].card.name)} ${L('ضد', 'vs')} ${T(c[foeRole()].card.name)}</span><b class="${r}">${{ W: L('فوز', 'Win'), L: L('خسارة', 'Loss'), D: L('تعادل', 'Draw') }[r]}</b></div>`;
+  }).join('');
+  const again = match.kind === 'daily' ? ['daily', L('شارك نتيجتك', 'Share your result')]
+    : story && won && ch < 3 ? ['chapter', L('الفصل التالي', 'Next chapter'), ch + 1]
+      : story && won ? ['home', L('العودة للرئيسية', 'Back to home')]
+        : ['again', L('العب مرة أخرى', 'Play again')];
+  const waiting = match.kind === 'online' && !online;
+  $('againBtn').dataset.act = again[0];
+  $('againBtn').dataset.v = again[2] ?? '';
+  $('againBtn').disabled = waiting;
+  $('againBtn').textContent = waiting ? L('بانتظار اتصال الخصم...', 'Waiting for your rival to connect...') : again[1];
+}
+
+// ---------- One place for every button ----------
+const ACTS = {
+  home() {
+    if (match && match.kind === 'daily' && match.phase !== 'finished' && !confirmLeave) {
+      openSheet(`<h2>${L('تخرج الآن؟', 'Leave now?')}</h2><p>${L('محاولة اليوم ستُحسب خسارة.', 'Today’s try will count as a loss.')}</p><div class="pair"><button class="quiet" data-act="close">${L('أكمل اللعب', 'Keep playing')}</button><button class="quiet" data-act="leave">${L('اخرج', 'Leave')}</button></div>`);
+      return;
+    }
+    confirmLeave = false;
+    closeSheet();
+    leaveRoom();
+    match = null;
+    seed = null;
+    $('veil').classList.add('hidden');
+    $('coach').classList.add('hidden');
+    show('home');
+  },
+  leave() { confirmLeave = true; ACTS.home(); },
+  close: closeSheet,
+  lang() { lang = lang === 'ar' ? 'en' : 'ar'; save.lang = lang; store(); render(); if (match && match.kind === 'tutorial' && view === 'duel') coach(); },
+  sound() {
+    save.muted = !save.muted;
+    store();
+    if (save.muted && audio) audio.suspend();
+    else wakeAudio();
+    renderTop();
+  },
+  play() { if (save.taught) duelSheet(); else startLesson(); },
+  learn: startLesson,
+  duel: duelSheet,
+  level(v) { save.level = v; store(); begin({ kind: 'duel', level: v }); },
+  story: storySheet,
+  chapter(v) { chapterSheet(+v); },
+  fight(v) { const c = CHAPTERS[+v]; begin({ kind: 'story', level: c.level, boss: c.id, guestPatron: c.house, guestSouls: c.souls }); },
+  daily: dailySheet,
+  playDaily() {
+    const date = today();
+    save.daily = { date, me: 0, foe: 10, marks: [] };
+    store();
+    begin({ kind: 'daily', level: 'normal', seed: hashText(date) });
+    match.date = date;
+  },
+  share() {
+    const d = save.daily;
+    shareText(L(`الختم الأخير، تحدي ${d.date}\n${marks(d)}\nأرواحي ${d.me} والخصم ${d.foe}. تقدر تغلبني؟\n`, `The Last Seal, daily ${d.date}\n${marks(d)}\nMy souls ${d.me}, rival ${d.foe}. Can you beat me?\n`) + SITE);
+  },
+  patron(v) { save.patron = v; store(); play('pact'); renderHome(); },
+  online: () => onlineSheet(),
+  create: () => createRoom(),
+  join: () => joinRoom($('code').value),
+  invite: () => shareText(L('العب ضدي في الختم الأخير: ', 'Play me in The Last Seal: ') + `${SITE}?room=${roomCode}`),
+  stance(v) { if (lessonBlocks('stance', v)) return; mySide().stance = v; play('tap'); renderDuel(); lessonDid('stance'); },
+  card(v) { if (lessonBlocks('card', v)) return; mySide().selected = v; play('pick'); renderDuel(); lessonDid('card'); },
+  wager() { if (lessonBlocks('wager')) return; mySide().wager = !mySide().wager; play('tap'); renderDuel(); },
+  double() {
+    if (lessonBlocks('double')) return;
+    play('draw');
+    if (isGuest()) { sendNet({ t: 'DRAW', round: match.round }); return; }
+    doubleDraw(mySide());
+    renderDuel();
+    $('hand').scrollLeft = lang === 'ar' ? -9999 : 9999;
+  },
+  pact() {
+    if (lessonBlocks('pact')) return;
+    const me = mySide();
+    play('pact');
+    if (isGuest() && me.patron === 'shadow') { sendNet({ t: 'PACT', round: match.round }); return; }
+    usePact(me);
+    renderDuel();
+  },
+  lock() {
+    if (match.phase === 'resolved') { goOn(); return; }
+    if (lessonBlocks('lock')) return;
+    lessonDid('lock');
+    lockIn();
+  },
+  emote(v) { sendNet({ t: 'EMOTE', i: +v }); speak('me', +v); },
+  again() {
+    if (match.kind === 'online') { rematch(); return; }
+    if (match.kind === 'story') { ACTS.fight(CHAPTERS.findIndex((c) => c.id === match.boss)); return; }
+    begin({ kind: 'duel', level: match.kind === 'duel' ? match.level : 'easy' });
+  },
+  nextStep() { step += 1; coach(); },
+  skipLesson() { step = 99; save.taught = true; store(); coach(); }
+};
+let confirmLeave = false;
+
+function speak(who, i) {
+  if (!EMOTES[i]) return;
+  const el = $(who === 'me' ? 'meSay' : 'foeSay');
+  el.textContent = T(EMOTES[i]);
+  el.classList.remove('hidden');
+  clearTimeout(+el.dataset.timer);
+  el.dataset.timer = setTimeout(() => el.classList.add('hidden'), 2600);
+  if (who !== 'me') play('tap');
+}
+
+document.addEventListener('click', (e) => {
+  wakeAudio();
+  if (e.target.closest('#veil')) { hideSeal(); return; }
+  if (e.target === $('sheet')) { closeSheet(); return; }
+  const b = e.target.closest('[data-act]');
+  if (b && !b.disabled) ACTS[b.dataset.act](b.dataset.v);
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === 'Escape' || e.key === ' ') && !$('veil').classList.contains('hidden')) { e.preventDefault(); hideSeal(); }
+  if (e.key === 'Enter' && e.target.id === 'code') ACTS.join();
+});
+
+// Online turns last 60 seconds, then your current choice is locked for you.
+setInterval(() => {
+  const el = $('clock');
+  if (!el || !match) return;
+  const running = match.kind === 'online' && online && view === 'duel' && match.phase === 'select' && !mySide().locked;
+  if (!running) { el.textContent = ''; if (match.kind === 'online' && !online) deadline = Date.now() + 60000; return; }
+  const left = Math.ceil((deadline - Date.now()) / 1000);
+  el.textContent = left <= 30 ? L(Math.max(0, left), Math.max(0, left)) : '';
+  if (left <= 0) { hideSeal(); lockIn(); }
+}, 500);
+
+// ---------- Online play: a direct link between two browsers (WebRTC, PeerJS) ----------
+// The host runs the match. The guest only sends choices, and never receives the
+// host's hand, pick, or the seals still to come.
+const PEER_PREFIX = 'last-seal-v1-';
+const PEERJS_URL = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
+const PEERJS_SRI = 'sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu';
+const LINK_TIMEOUT = 15000;
+let online = false;
+let roomCode = '';
+let peer = null;
+let conn = null;
+let guestToken = null;
+let lastHeard = 0;
+let linkTimer = 0;
+let retryTimer = 0;
+let session = 0;
+let libPromise = null;
+let status = ['', ''];
+
+function setStatus(ar, en) {
+  status = [ar, en];
+  const el = $('roomStatus');
+  if (el) el.textContent = T(status);
+}
+function onlineSheet() {
+  const hosting = peer && role === 'host' && roomCode;
+  openSheet(`<h2>${L('العب مع صديق', 'Play with a friend')}</h2><p>${L('افتح غرفة وابعت الرابط. أبقِ الصفحة مفتوحة، والمباراة تبدأ لما صديقك ينضم. كل جولة مدتها 60 ثانية.', 'Open a room and send the link. Keep this page open: the match starts when your friend joins. Each round lasts 60 seconds.')}</p>` +
+    (hosting
+      ? `<p style="font:700 52px/1.3 var(--title);color:var(--lamp);text-align:center;letter-spacing:.1em" dir="ltr">${esc(roomCode)}</p><button class="main-btn" data-act="invite">${L('ابعت رابط الدعوة', 'Send the invite link')}</button>`
+      : `<button class="main-btn" data-act="create">${L('افتح غرفة جديدة', 'Open a new room')}</button><p style="margin:20px 0 8px">${L('معك كود من صديقك؟', 'Got a code from a friend?')}</p><input id="code" maxlength="5" autocomplete="off" aria-label="${L('كود الغرفة', 'Room code')}" dir="ltr" value="${esc(roomCode)}"><div class="pair"><button class="quiet" data-act="join">${L('انضم للغرفة', 'Join the room')}</button></div>`) +
+    `<p class="status" id="roomStatus" role="status">${T(status)}</p>`);
+}
+
+function loadPeerLib() {
+  if (window.Peer) return Promise.resolve();
+  libPromise = libPromise || new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    Object.assign(s, { src: PEERJS_URL, integrity: PEERJS_SRI, crossOrigin: 'anonymous', onload: resolve });
+    s.onerror = () => { libPromise = null; s.remove(); reject(new Error('peerjs')); };
+    document.head.appendChild(s);
+  });
+  return libPromise;
+}
+const netError = () => setStatus('تعذّر الاتصال. تأكد من الإنترنت أو جرّب شبكة أخرى.', 'Could not connect. Check your internet or try another network.');
+
+function leaveRoom() {
+  session += 1;
+  clearInterval(linkTimer);
+  clearTimeout(retryTimer);
+  const old = peer;
+  peer = null;
+  conn = null;
+  guestToken = null;
+  online = false;
+  roomCode = '';
+  status = ['', ''];
+  if (old) { try { old.destroy(); } catch (e) { /* already closed */ } }
+}
+function setOnline(on) {
+  if (online === on) return;
+  online = on;
+  if (on) setStatus('تم الاتصال.', 'Connected.');
+  else setStatus('انقطع الاتصال. بانتظار عودة الخصم...', 'Connection lost. Waiting for your rival to return...');
+  if (!on && view !== 'home') toast(T(status));
+  if (view !== 'home') render();
+}
+function sendNet(msg) {
+  if (!conn || !conn.open) return false;
+  try { conn.send(msg); return true; } catch (e) { return false; }
+}
+function startLinkTimer() {
+  clearInterval(linkTimer);
+  linkTimer = setInterval(() => {
+    if (!conn) return;
+    sendNet({ t: 'PING' });
+    if (online && Date.now() - lastHeard > LINK_TIMEOUT) dropLink(conn);
+  }, 3000);
+}
+function dropLink(c) {
+  if (c !== conn) return;
+  conn = null;
+  try { c.close(); } catch (e) { /* already closed */ }
+  setOnline(false);
+  if (role === 'guest') retryLater();
+}
+// The signalling socket drops when a phone sleeps or switches apps.
+function keepSignalling(p) {
+  p.on('disconnected', () => setTimeout(() => {
+    if (p === peer && !p.destroyed && p.disconnected) { try { p.reconnect(); } catch (e) { /* retried on focus */ } }
+  }, 1500));
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && peer && !peer.destroyed && peer.disconnected) { try { peer.reconnect(); } catch (e) { /* next time */ } }
+});
+
+// --- Host ---
+const pack = (c) => ({ id: c.id, uid: c.uid });
+const packClash = (c) => c && { ...c, host: { ...c.host, card: pack(c.host.card) }, guest: { ...c.guest, card: pack(c.guest.card) } };
+function stateForGuest() {
+  const { host: h, guest: g } = match;
+  return {
+    id: match.id, round: match.round, phase: match.phase,
+    omens: match.omens.slice(0, match.round),
+    peek: match.peek && { guest: match.peek.guest.map(pack) },
+    guest: { ...g, hand: g.hand.map(pack), deck: [] },
+    host: { souls: h.souls, locked: h.locked, ready: h.ready, patron: h.patron },
+    lastClash: match.phase === 'select' ? null : packClash(match.lastClash),
+    history: match.history.map(packClash)
+  };
+}
+function broadcast() {
+  if (isHostOnline()) sendNet({ t: 'STATE', state: stateForGuest() });
+}
+function hostReceive(msg) {
+  const g = match.guest;
+  if (msg.t === 'EMOTE') { speak('foe', msg.i); return; }
+  if (msg.t === 'REMATCH') {
+    if (match.phase === 'finished') { newOnlineMatch(g.patron); return; }
+  } else if (msg.round === match.round) {
+    const choosing = match.phase === 'select' && !g.locked;
+    if (msg.t === 'DRAW' && choosing) doubleDraw(g);
+    if (msg.t === 'PACT' && choosing && g.patron === 'shadow') usePact(g);
+    if (msg.t === 'MOVE' && choosing && g.hand.some((c) => c.uid === msg.card) && STANCES.some((s) => s.id === msg.stance)) {
+      Object.assign(g, { selected: msg.card, stance: msg.stance, wager: !!msg.wager, locked: true, pactOn: !!msg.pact && g.pactLeft > 0 && g.patron !== 'shadow' });
+      if (match.host.locked) computeClash();
+    }
+    if (msg.t === 'NEXT' && match.phase === 'resolved') {
+      g.ready = true;
+      if (match.host.ready) { advanceRound(); afterAdvance(); broadcast(); return; }
+    }
+  }
+  if (view === 'duel') renderDuel();
+  broadcast();
+}
+function newOnlineMatch(guestPatron) {
+  begin({ kind: 'online', guestPatron });
+  broadcast();
+}
+function rematch() {
+  if (role === 'guest') sendNet({ t: 'REMATCH' });
+  else newOnlineMatch(match.guest.patron);
+}
+function hostAccept(c) {
+  const meta = c.metadata || {};
+  const token = String(meta.token || '');
+  if (conn && online && token !== guestToken) {
+    c.on('open', () => { c.send({ t: 'FULL' }); setTimeout(() => c.close(), 1000); });
+    return;
+  }
+  c.on('open', () => {
+    const old = conn;
+    const back = match && match.kind === 'online' && match.phase !== 'finished' && token === guestToken;
+    conn = c;
+    guestToken = token;
+    lastHeard = Date.now();
+    if (old && old !== c) { try { old.close(); } catch (e) { /* already closed */ } }
+    setOnline(true);
+    if (back) broadcast();
+    else newOnlineMatch(PATRONS[meta.patron] ? meta.patron : 'blood');
+  });
+  c.on('data', (msg) => {
+    if (c !== conn || !msg || typeof msg !== 'object') return;
+    lastHeard = Date.now();
+    if (msg.t !== 'PING' && match && match.kind === 'online') hostReceive(msg);
+  });
+  c.on('close', () => dropLink(c));
+  c.on('error', () => dropLink(c));
+}
+function createRoom() {
+  leaveRoom();
+  role = 'host';
+  const letters = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const code = Array.from({ length: 5 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
+  const mine = session;
+  setStatus('جارٍ فتح الغرفة...', 'Opening the room...');
+  loadPeerLib().then(() => {
+    if (mine !== session) return;
+    const p = new window.Peer(PEER_PREFIX + code);
+    let opened = false;
+    peer = p;
+    p.on('open', () => {
+      if (p !== peer || opened) return;
+      opened = true;
+      roomCode = code;
+      setStatus('الغرفة جاهزة. بانتظار صديقك...', 'The room is ready. Waiting for your friend...');
+      if ($('sheet').open) onlineSheet();
+    });
+    p.on('connection', (c) => { if (p === peer) hostAccept(c); });
+    p.on('error', (err) => {
+      if (p !== peer || online) return;
+      if (err.type === 'unavailable-id' && !opened) createRoom();
+      else netError();
+    });
+    keepSignalling(p);
+    startLinkTimer();
+  }).catch(() => { if (mine === session) netError(); });
+}
+
+// --- Guest ---
+function myToken() {
+  let t = '';
+  try { t = sessionStorage.getItem('last_seal_token') || ''; } catch (e) { /* no storage */ }
+  if (!t) {
+    t = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    try { sessionStorage.setItem('last_seal_token', t); } catch (e) { /* no storage */ }
+  }
+  return t;
+}
+// Cards are rebuilt from our own list, so nothing a peer sends reaches the page as HTML.
+function unpack(c) {
+  const base = cardById(c && c.id);
+  if (!base) throw new Error('bad card');
+  return { ...base, uid: String(c.uid).replace(/\W/g, '') };
+}
+const num = (n) => Math.trunc(Number(n)) || 0;
+const unpackSide = (s) => {
+  if (!STANCES.some((x) => x.id === s.stance)) throw new Error('bad stance');
+  return { ...s, card: unpack(s.card), pow: num(s.pow), num: num(s.num), delta: num(s.delta), pact: PATRONS[s.pact] ? s.pact : '' };
+};
+const unpackClash = (c) => c && { ...c, damage: num(c.damage), host: unpackSide(c.host), guest: unpackSide(c.guest) };
+function guestReceive(s) {
+  let next;
+  try {
+    if (!s.omens.every((o) => OMENS[o]) || !PATRONS[s.guest.patron] || !s.guest.hand.length) return;
+    next = {
+      ...s, id: String(s.id), round: num(s.round), kind: 'online', level: 'normal', boss: null,
+      peek: s.peek && { guest: s.peek.guest.map(unpack) },
+      guest: { ...s.guest, souls: num(s.guest.souls), doubleDrawsLeft: num(s.guest.doubleDrawsLeft), hand: s.guest.hand.map(unpack) },
+      host: { ...s.host, souls: num(s.host.souls) },
+      lastClash: unpackClash(s.lastClash), history: s.history.map(unpackClash)
+    };
+  } catch (e) { return; }
+  // Keep what this player is still choosing; the host only learns it on lock.
+  const was = match;
+  if (was && was.id === next.id && was.round === next.round && was.phase === 'select' && next.phase === 'select' && !next.guest.locked) {
+    Object.assign(next.guest, { stance: was.guest.stance, wager: was.guest.wager, pactOn: was.guest.pactOn && next.guest.pactLeft > 0 });
+    if (next.guest.hand.length === was.guest.hand.length && next.guest.hand.some((c) => c.uid === was.guest.selected)) next.guest.selected = was.guest.selected;
+  }
+  const fresh = !was || was.id !== next.id;
+  const ended = next.phase === 'finished' && (fresh || was.phase !== 'finished');
+  match = next;
+  if (ended) finishMatch();
+  else if (match.phase === 'finished') show('end');
+  else if (fresh || view !== 'duel') { closeSheet(); enterDuel(); }
+  else renderDuel();
+}
+function retryLater() {
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(() => { if (role === 'guest' && peer && !online) connectToHost(); }, 3000);
+}
+function connectToHost() {
+  const p = peer;
+  if (!p || p.destroyed) return;
+  if (!p.open) { retryLater(); return; }
+  const c = p.connect(PEER_PREFIX + roomCode, { reliable: true, metadata: { token: myToken(), patron: save.patron } });
+  conn = c;
+  c.on('open', () => { if (c === conn) { lastHeard = Date.now(); setOnline(true); } });
+  c.on('data', (msg) => {
+    if (c !== conn || !msg || typeof msg !== 'object') return;
+    lastHeard = Date.now();
+    if (msg.t === 'STATE' && msg.state) guestReceive(msg.state);
+    if (msg.t === 'EMOTE') speak('foe', msg.i);
+    if (msg.t === 'FULL') {
+      leaveRoom();
+      setStatus('في الغرفة لاعبان بالفعل.', 'This room already has two players.');
+    }
+  });
+  c.on('close', () => dropLink(c));
+  c.on('error', () => dropLink(c));
+  setTimeout(() => { if (c === conn && !c.open) { netError(); dropLink(c); } }, LINK_TIMEOUT);
+}
+function joinRoom(text) {
+  const code = String(text).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+  leaveRoom();
+  if (code.length !== 5) {
+    setStatus('الكود 5 حروف أو أرقام.', 'A code has 5 letters or numbers.');
+    return;
+  }
+  match = null;
+  role = 'guest';
+  roomCode = code;
+  const mine = session;
+  setStatus('جارٍ الاتصال بصديقك...', 'Connecting to your friend...');
+  loadPeerLib().then(() => {
+    if (mine !== session) return;
+    const p = new window.Peer();
+    let started = false;
+    peer = p;
+    p.on('open', () => { if (p === peer && !started) { started = true; connectToHost(); } });
+    p.on('error', (err) => {
+      if (p !== peer || online) return;
+      if (err.type === 'peer-unavailable') {
+        setStatus('لم نجد الغرفة. تأكد من الكود وأن صديقك فاتح الصفحة. نعيد المحاولة...', 'Room not found. Check the code and that your friend has the page open. Retrying...');
+        conn = null;
+        retryLater();
+      } else {
+        netError();
+      }
+    });
+    keepSignalling(p);
+    startLinkTimer();
+  }).catch(() => { if (mine === session) netError(); });
+}
+
+// ---------- Start ----------
+if (save.lang) lang = save.lang;
+show('home');
+const invited = new URLSearchParams(location.search).get('room');
+if (invited) {
+  roomCode = invited.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+  onlineSheet();
+  joinRoom(roomCode);
+}
+if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
