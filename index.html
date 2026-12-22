@@ -78,6 +78,13 @@ section h3{font-size:26px;margin:8px 0}
 .deed b{display:block;font-weight:600}.deed small{color:var(--dim);font-size:14px;display:block;line-height:1.4}
 .score{display:flex;flex-wrap:wrap;gap:6px 30px;margin-bottom:18px}.score b{font:600 24px/1.5 var(--text);color:var(--lamp);margin-inline-end:6px}
 footer{padding:24px 0 40px;color:var(--dim);font-size:14px;text-align:center}
+.credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;max-width:32em;margin:16px auto 0;padding-top:16px;border-top:1px solid #2d5f6655;font-size:13px;line-height:1.9}
+.credit b{font-weight:600;color:var(--bone)}
+.credit-links{display:inline-flex;align-items:center;gap:8px}
+.credit-links a{color:var(--lamp);text-decoration:none;border-bottom:1px solid #e9b76559;padding-bottom:1px;transition:border-color .15s,color .15s}
+.credit-links a:hover,.credit-links a:focus-visible{border-bottom-color:var(--lamp);color:#f3cd92}
+.credit-dot{color:#2d5f66}
+[dir=rtl] .credit-en,[dir=ltr] .credit-ar{display:none}
 
 /* Card */
 .card{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:5/7.600;border-radius:8px;background:linear-gradient(160deg,var(--hd),#071316 130%);box-shadow:inset 0 0 0 2px var(--h),inset 0 0 0 6px #0005,0 6px 16px #0007;text-align:center;overflow:hidden;color:var(--bone)}
@@ -214,7 +221,10 @@ body.gated{overflow:hidden}
     <section><h2 id="bookTitle"></h2><p class="note" id="bookNote"></p><div id="book"></div></section>
     <section><h2 id="cardsTitle"></h2><div id="shelves"></div></section>
     <section><h2 id="deedsTitle"></h2><div class="score" id="score"></div><div class="deeds" id="deeds"></div></section>
-    <footer id="foot"></footer>
+    <footer>
+      <p id="foot"></p>
+      <p class="credit"><span class="credit-ar">من تصميم <b>مازن إيهاب</b>، مطوّر واجهات أمامية</span><span class="credit-en">Built by <b>Mazen Ihab</b>, front-end developer</span><span class="credit-links"><a href="https://github.com/mazzenihab" target="_blank" rel="noopener noreferrer">GitHub</a><span class="credit-dot" aria-hidden="true">·</span><a href="https://www.linkedin.com/in/mazenihab1107/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></p>
+    </footer>
   </main>
 
   <main id="duel" class="hidden">
@@ -1019,7 +1029,7 @@ function renderHome() {
   $('deedsTitle').textContent = L('سجلك', 'Your record');
   $('score').innerHTML = [[rank(), L('لقبك', 'your title')], [L(save.wins, save.wins), L('فوز', 'wins')], [L(save.streak, save.streak), L('متتالية الآن', 'in a row now')], [L(save.best, save.best), L('أفضل سلسلة', 'best streak')]].map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('');
   $('deeds').innerHTML = DEEDS.map(([id, name, text]) => `<div class="deed ${save.deeds.includes(id) ? 'on' : ''}"><i></i><span><b>${T(name)}</b><small>${T(text)}</small></span></div>`).join('');
-  $('foot').textContent = L('تقدمك محفوظ على هذا المتصفح فقط. من تصميم مازن إيهاب.', 'Your progress is saved in this browser only. Created by Mazen Ehab.');
+  $('foot').textContent = L('تقدمك محفوظ على هذا المتصفح فقط.', 'Your progress is saved in this browser only.');
 }
 
 // ---------- Screens ----------
